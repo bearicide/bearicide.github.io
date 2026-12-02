@@ -168,6 +168,17 @@
     "/about/"
   ]);
 
+  // Feature a project on public landing pages that use the shared shell.
+  const promoBannerPaths = new Set([
+    "/", "/projects.html", "/examples/", "/MATTBEARCADE/",
+    "/music/", "/music-toys/", "/mattbear-allfalldown/", "/HiberNation/"
+  ]);
+  if (promoBannerPaths.has(path)) {
+    const banner = document.createElement("script");
+    banner.src = "/bear-cave/site-ads.js";
+    document.head.appendChild(banner);
+  }
+
   const hasHeroArt = () => document.querySelector('.home-hero-art,.hero-img,.bridge-art,.mb-linked-hero,img[src="/assets/music/mattbear-hero.jpg"]');
   if (linkedHeroPaths.has(path) && !document.body.classList.contains('mattbear-no-hero') && !hasHeroArt()) {
     const main = document.querySelector('main');
