@@ -509,7 +509,8 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 <p id="redeem-intro">Enter a birthday code to unlock a game mode.</p>
 <div class="scanner" id="code-eye" aria-hidden="true"></div>
 <form id="redeem-form">
-<label class="creator-name" for="redeem-code">Birthday code<input id="redeem-code" type="password" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="redeem-status"></label>
+<label class="creator-name" for="redeem-code">Birthday code<input id="redeem-code" type="password" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="redeem-format redeem-status"></label>
+<p id="redeem-format">Capital or lowercase letters work. Dashes are optional.</p>
 <p id="redeem-status" role="status"></p>
 <div class="actions"><button id="redeem-submit" type="submit" data-icon="gift">Unlock</button><button id="redeem-back" type="button" class="secondary" data-icon="home">Back</button></div>
 </form>

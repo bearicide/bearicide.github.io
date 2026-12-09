@@ -535,7 +535,7 @@ byId("redeem-form").onsubmit = async event => {
   const request = redeemRequest;
   const button = byId("redeem-submit");
   if (!request || button.disabled) return;
-  const entered = redeemInput.value.toUpperCase().replace(/[\s-]/g, "");
+  const entered = redeemInput.value.normalize("NFKC").toUpperCase().replace(/[\s\p{Pd}\u2212\u00ad\u200b\u2060]/gu, "");
   if (!/^[A-Z0-9]{14}$/.test(entered)) {
     codeEye.setAttribute("data-state", "rejected");
     redeemInput.setAttribute("aria-invalid", "true");
