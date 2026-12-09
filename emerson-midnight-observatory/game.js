@@ -196,7 +196,7 @@ keys.forEach((key, index) => {
   pads.push(pad);
 });
 document.addEventListener("keydown", event => {
-  if (!playing || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (!playing || listening || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
   const lane = keys.indexOf(event.key.toLowerCase());
   if (lane < 0) return;
   event.preventDefault();
@@ -368,6 +368,9 @@ async function start(isListening, isBirthday = !introDone, hard = false, arcade 
     return;
   }
   listening = isListening;
+  byId("game").toggleAttribute("data-listening", listening);
+  byId("score-display").hidden = listening;
+  byId("pads").hidden = listening;
   travel = hard ? 1.12 : 1.55;
   hitWindow = hard ? .105 : .19;
   perfectWindow = hard ? .05 : .085;
@@ -382,7 +385,7 @@ async function start(isListening, isBirthday = !introDone, hard = false, arcade 
     notes.sort((a,b) => a.time - b.time);
   }
   byId("track-name").textContent = hard ? trackTitle + " · Hard Mode" : "Now playing · " + trackTitle;
-  byId("skip").textContent = birthdayRun ? "See surprise" : "End run";
+  byId("skip").textContent = birthdayRun ? "See surprise" : listening ? "Stop listening" : "End run";
   byId("game").style.setProperty("--song-color", activeRound?.track.hue || "#aef6d5");
   byId("arcade-section").hidden = !activeRound;
   if (activeRound) {

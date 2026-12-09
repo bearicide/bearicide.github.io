@@ -484,6 +484,8 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 .advanced-options{margin:1rem 0;border-top:1px solid var(--panel-edge);padding-top:.65rem}
 .advanced-options summary{min-height:44px;display:list-item;align-content:center;cursor:pointer}
 #offline-status{margin-bottom:0}
+.game[data-listening] .hud{justify-content:flex-end}
+.game[data-listening] .lanes,.game[data-listening] .pads{display:none}
 .menu-snow{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;opacity:.65}
 .menu-snow::before,.menu-snow::after{content:"";position:absolute;inset:-160px -30px 0;
   background-image:radial-gradient(2px 2px at 16px 23px,#eff5ff 87%,transparent),radial-gradient(1px 1px at 115px 72px,#e5daff 90%,transparent),radial-gradient(1.5px 1.5px at 68px 130px,#d5e8ff 85%,transparent);
@@ -512,9 +514,9 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 <div class="actions menu-utilities"><button id="cover-gift" class="secondary" data-icon="gift">Redeem a code</button><button id="cover-create" class="secondary" data-icon="wardrobe">Create a character</button><button id="cover-help" class="secondary" data-icon="help">How to play</button><button id="cover-options" class="secondary" data-icon="settings">Settings</button></div>
 <div class="actions"><button id="cover-arcade" data-icon="home">Open Arcade · 5 Songs</button></div></div>
 </section>
-<section class="game" id="game" aria-label="Birthday rhythm game" hidden>
+<section class="game" id="game" aria-labelledby="track-name" hidden>
 <div class="game-heading"><div><p class="track" id="track-name">Now playing · Happy Birthday</p><p id="arcade-section" hidden></p></div><div class="run-character" id="run-character" aria-hidden="true" hidden></div></div>
-<div class="hud"><span>Score <b id="score">0</b> · Streak <b id="streak">0</b></span><button class="secondary" id="skip">See surprise</button></div>
+<div class="hud"><span id="score-display">Score <b id="score">0</b> · Streak <b id="streak">0</b></span><button class="secondary" id="skip">See surprise</button></div>
 <progress class="progress" id="progress" aria-label="Song progress" value="0" max="1"></progress>
 <div class="stage" id="stage"><div class="lanes" id="lanes" aria-hidden="true"></div><div id="feedback" class="feedback" aria-hidden="true"></div></div>
 <div class="pads" id="pads"></div><p id="hint" class="hint">When a note reaches the white line, tap anywhere in its lane or press the key below it.</p>
@@ -522,7 +524,7 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 <section class="finale" id="finale" aria-labelledby="final-title" hidden>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <div><div class="eyebrow">The final chapter <span class="scene-sticker" data-reaction="love" aria-hidden="true"></span></div><h2 id="final-title" tabindex="-1">Happy 16th,<br>Emerson!</h2><p>Here's to new stories, late-night sketches, and more stars than you can count.</p>
-<p id="results"></p><div class="actions"><button id="replay" class="secondary" data-icon="home">Continue to main menu</button></div></div>
+<p id="results"></p><div class="actions"><button id="replay" class="secondary" data-icon="home">Continue to Arcade</button></div></div>
 </section>
 <section class="menu-panel" id="menu" aria-labelledby="menu-title" hidden>
 <h2 id="menu-title" tabindex="-1">Arcade Menu</h2>
@@ -561,10 +563,10 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 </ol></div>
 <div class="help-block"><h3>FAQ</h3>
 <details><summary>What do the birthday codes unlock?</summary><p>The first code unlocks the standard song. The bonus code unlocks both modes. Hard Mode has more notes, faster scrolling, and tighter timing. Unlocks save in this browser.</p></details>
-<details><summary>How do I make a character?</summary><p>Choose Create a character on the title screen or main menu. Pick your outfit, hairstyle, and colors. Your character saves on this device and appears during play.</p></details>
+<details><summary>How do I make a character?</summary><p>Choose Create a character on the title screen or Arcade Menu. Pick your outfit, hairstyle, and colors. Your character saves on this device and appears during play.</p></details>
 <details><summary>What’s the difference between Arcade and Birthday Edition?</summary><p>Arcade has five songs with their own charts and saved scores. Standard is open right away. Hit 70% in Standard to unlock Hard Mode on that song, or use the bonus code to unlock every Hard chart. Birthday Edition has its own tracks and birthday surprise.</p></details>
 <details><summary>What if the audio cuts out?</summary><p>Check Sound in the top bar. If audio is unavailable during a run, you can still play by following the white line.</p></details>
-<details><summary>Can I play offline?</summary><p>The standalone file works offline. The installed web app works offline after its first successful online load.</p></details>
+<details><summary>Can I play offline?</summary><p>Visit the game online once to save the songs and artwork. In Settings, open Advanced options and look for “Ready to play offline.”</p></details>
 </div></div>
 <div class="actions"><button id="help-back" class="secondary">Back</button></div>
 </section>
