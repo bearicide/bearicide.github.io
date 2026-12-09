@@ -23,18 +23,12 @@ const melody = [
 ];
 const chords = [[48,55,60,64],[43,55,59,62],[45,52,57,60],[41,53,57,60],
   [48,55,60,64],[43,55,59,62],[41,53,57,60],[43,55,59,62],[48,55,60,64]];
-// Original Observatory mix, using the same note grid and four-lane controls.
-const arcadePitches = [64,67,72,76,74,71,67,72,76,79,76,72,69,72,76,81,79,77,72,74,77,76,72,67,60];
-const arcadeMelody = melody.map(([step, , length, lane], index) =>
-  [step, arcadePitches[index], length, (lane + Math.floor(index / 4)) % 4]
-);
 const hardAccents = [
   [1.5,0],[2.5,3],[3.5,1],[4.5,3],[5,0],[5.5,2],
   [7.5,1],[8.5,2],[9.5,0],[10.5,3],[11,0],[11.5,2],
   [13.5,1],[14.5,3],[15.5,2],[16.5,3],[17.5,0],
   [19.5,3],[20.5,1],[21.5,0],[22,1],[22.75,2]
 ];
-const arcadeAccents = hardAccents.map(([step, lane]) => [step, step === 22 ? 3 : lane]);
 const lanes = [];
 const pads = [];
 const strikeZones = [];
@@ -76,12 +70,71 @@ const birthdayCodes = new Map([
   ["4da745d06af0da6705d89e7449be3ad0f39e07455f98e968b8d5eda3a0f97470", 1],
   ["044772dd8a8b45a60b1c99d25fc2520a0c7102055c1352b39c1f1a11a8a4d363", 2]
 ]);
-const preferences = {sound:true, portrait:true, confetti:true, keys:true, feedback:true};
+const preferences = {sound:true, portrait:true, confetti:true, keys:true, feedback:true, snow:true};
 let look = validateLook(null), characterName = "";
 let introDone = false, birthdayAccess = 0, birthdayRun = false, frameId;
+let selectedSong = songLevels[0], songResult = {}, activeRound = null;
+let loadedRound = null;
+function loadRound(track) {
+  if (loadedRound?.id !== track.id) {
+    const request = {id:track.id};
+    request.audio = fetch(track.url)
+      .then(response => {
+        if (!response.ok) throw new Error("Track could not load");
+        return response.arrayBuffer();
+      })
+      .then(bytes => context.decodeAudioData(bytes))
+      .catch(error => {
+        if (loadedRound === request) loadedRound = null;
+        throw error;
+      });
+    loadedRound = request;
+  }
+  return loadedRound.audio;
+}
+function bestRound(track, difficulty) {
+  return songResult[track.id]?.[difficulty];
+}
+function hardUnlocked(track) {
+  return birthdayAccess === 2 || (bestRound(track, "standard")?.accuracy ?? 0) >= .7;
+}
+function updateSongPicker() {
+  byId("song-picker").value = selectedSong.id;
+  byId("song-picker").style.setProperty("--song-color", selectedSong.hue);
+  byId("song-details").textContent = [selectedSong.brief,
+    Math.round(selectedSong.duration) + " sec · " + selectedSong.standard.length + " Standard / " +
+    selectedSong.hard.length + " Hard notes"].filter(Boolean).join(" · ");
+  const standardBest = bestRound(selectedSong, "standard");
+  const hardBest = bestRound(selectedSong, "hard");
+  const cleared = songLevels.filter(track => (bestRound(track, "standard")?.accuracy ?? 0) >= .7).length;
+  byId("menu-access").textContent = cleared + "/" + songLevels.length + " Standard rounds cleared. " +
+    (hardUnlocked(selectedSong) ? "Hard Mode is open for this song." : "Hit 70% of the Standard chart to open Hard Mode.");
+  byId("menu-hard").setAttribute("data-unlocked", hardUnlocked(selectedSong));
+  byId("song-record").textContent = [
+    standardBest && "Standard best: " + Math.round(100 * standardBest.accuracy) + "% · " + standardBest.points.toLocaleString() + " pts",
+    hardBest && "Hard best: " + Math.round(100 * hardBest.accuracy) + "% · " + hardBest.points.toLocaleString() + " pts"
+  ].filter(Boolean).join("  |  ");
+}
+function selectSong(track) {
+  selectedSong = track;
+  byId("last-run").hidden = true;
+  byId("menu-next").hidden = true;
+  updateSongPicker();
+  saveProgress();
+}
 try {
   const saved = JSON.parse(window.localStorage.getItem(saveKey));
   introDone = saved?.introDone === true;
+  selectedSong = songLevels.find(track => track.id === saved?.songId) || songLevels[0];
+  for (const track of songLevels) {
+    for (const difficulty of ["standard", "hard"]) {
+      const result = saved?.songResult?.[track.id]?.[difficulty];
+      if (Number.isFinite(result?.accuracy) && result.accuracy >= 0 && result.accuracy <= 1 &&
+          Number.isFinite(result.points) && result.points >= 0) {
+        (songResult[track.id] ||= {})[difficulty] = result;
+      }
+    }
+  }
   if (saved?.birthdayAccess === 1 || saved?.birthdayAccess === 2) birthdayAccess = saved.birthdayAccess;
   for (const role of Object.keys(fontDefaults)) {
     if (fonts.includes(saved?.selectedFonts?.[role])) selectedFonts[role] = saved.selectedFonts[role];
@@ -95,16 +148,18 @@ try {
 } catch { /* Storage can be unavailable in a local preview. */ }
 muted = !preferences.sound;
 function saveProgress() {
-  try { window.localStorage.setItem(saveKey, JSON.stringify({introDone, birthdayAccess, preferences, look, characterName, selectedFonts})); }
+  try { window.localStorage.setItem(saveKey, JSON.stringify({introDone, birthdayAccess, preferences, look, characterName, selectedFonts, songId:selectedSong.id, songResult})); }
   catch { /* The current session still works. */ }
 }
 let currentScreen = "cover";
 function showScreen(screen, focusId) {
+  if (starting && screen !== currentScreen) return;
   const changed = currentScreen !== screen;
   currentScreen = screen;
   for (const id of ["cover","game","finale","menu","help","wardrobe","options","redeem","fonts"]) byId(id).hidden = id !== screen;
   byId("footer-nav").hidden = ["game","help","redeem","fonts"].includes(screen);
   byId("footer-menu").hidden = screen === "menu";
+  updateMenuSnow();
   if (changed) window.scrollTo?.(0, 0);
   if (focusId) byId(focusId).focus({preventScroll:true});
 }
@@ -214,17 +269,26 @@ function arrange(trackMelody, accents) {
 
 async function start(isListening, isBirthday = !introDone, hard = false, arcade = false) {
   if (playing || starting) return;
-  if (birthdayAccess < (hard ? 2 : 1)) {
+  if (arcade && hard && !hardUnlocked(selectedSong)) {
+    byId("menu-access").textContent = "Hit 70% in Standard on this song, or enter the bonus code, to open Hard Mode.";
+    return;
+  }
+  if (!arcade && birthdayAccess < (hard ? 2 : 1)) {
     openRedeem(hard ? 2 : 1, hard ? (currentScreen === "menu" ? "menu-hard" : "cover-hard") : currentScreen === "menu" ?
       (isListening ? "menu-listen" : "menu-play") : (isListening ? "listen" : "start"));
     return;
   }
   starting = true;
   birthdayRun = isBirthday;
-  const trackMelody = arcade ? arcadeMelody : melody;
-  const accents = hard ? (arcade ? arcadeAccents : hardAccents) : [];
+  activeRound = arcade ? {track:selectedSong, hard} : null;
+  const trackMelody = melody;
+  const accents = !arcade && hard ? hardAccents : [];
+  if (arcade) {
+    for (const id of ["menu-play","menu-hard","menu-listen","menu-next","song-picker"]) byId(id).disabled = true;
+    byId("menu-access").textContent = "Loading " + activeRound.track.title + "…";
+  }
   const useBirthdayRecording = !arcade && !hard;
-  const trackTitle = arcade ? "Observatory Mix" : "Happy Birthday";
+  const trackTitle = arcade ? activeRound.track.title : "Happy Birthday";
   runEnd = songEnd;
   usingRecording = false;
   usingMediaElement = false;
@@ -260,12 +324,12 @@ async function start(isListening, isBirthday = !introDone, hard = false, arcade 
       if (context.state !== "running") throw new Error("Audio unavailable");
       mix = context.createGain();
       mix.connect(output);
-      if (useBirthdayRecording && canFetchRecording) {
+      if (activeRound || (useBirthdayRecording && canFetchRecording)) {
         try {
           const buffer = await Promise.race([
-            prepareRecording(),
+            activeRound ? loadRound(activeRound.track) : prepareRecording(),
             new Promise((_, reject) => {
-              resumeTimer = setTimeout(() => reject(new Error("Recording startup timed out")), 4000);
+              resumeTimer = setTimeout(() => reject(new Error("Recording startup timed out")), 9000);
             })
           ]);
           recordingSource = context.createBufferSource();
@@ -280,7 +344,7 @@ async function start(isListening, isBirthday = !introDone, hard = false, arcade 
           recordingFailed = true;
         }
       }
-      if (!usingRecording) {
+      if (!usingRecording && !activeRound) {
         startAt = context.currentTime + .08;
         arrange(trackMelody, accents);
       }
@@ -294,13 +358,22 @@ async function start(isListening, isBirthday = !introDone, hard = false, arcade 
   } finally {
     clearTimeout(resumeTimer);
     starting = false;
+    if (arcade) for (const id of ["menu-play","menu-hard","menu-listen","menu-next","song-picker"]) byId(id).disabled = false;
+  }
+  if (arcade && !usingRecording) {
+    if (mix) mix.disconnect();
+    mix = null;
+    activeRound = null;
+    byId("menu-access").textContent = "This song didn’t load. Check your connection, then try it again.";
+    return;
   }
   listening = isListening;
   travel = hard ? 1.12 : 1.55;
   hitWindow = hard ? .105 : .19;
   perfectWindow = hard ? .05 : .085;
   score = streak = best = hits = feedbackUntil = 0;
-  const chart = usingRecording ? recordingChart : trackMelody.map(([step, , , lane]) => [firstNote + step * beat, lane]);
+  const chart = activeRound ? activeRound.track[hard ? "hard" : "standard"] :
+    usingRecording ? recordingChart : trackMelody.map(([step, , , lane]) => [firstNote + step * beat, lane]);
   notes = chart.map(([time, lane]) => ({time, lane, done:false, element:null}));
   if (hard) {
     for (const [step, lane] of accents) {
@@ -310,6 +383,12 @@ async function start(isListening, isBirthday = !introDone, hard = false, arcade 
   }
   byId("track-name").textContent = hard ? trackTitle + " · Hard Mode" : "Now playing · " + trackTitle;
   byId("skip").textContent = birthdayRun ? "See surprise" : "End run";
+  byId("game").style.setProperty("--song-color", activeRound?.track.hue || "#aef6d5");
+  byId("arcade-section").hidden = !activeRound;
+  if (activeRound) {
+    activeRound.section = 0;
+    byId("arcade-section").textContent = activeRound.track.sections[0];
+  }
   byId("run-character").hidden = !preferences.portrait;
   showScreen("game", "skip");
   stageHeight = stage.clientHeight;
@@ -399,6 +478,13 @@ function frame() {
   const now = elapsed();
   if (now >= runEnd || (usingMediaElement && recording.ended)) { finish(false); return; }
   byId("progress").value = Math.max(0, now / runEnd);
+  if (activeRound) {
+    const section = Math.max(0, Math.min(2, Math.floor(3 * now / runEnd)));
+    if (section !== activeRound.section) {
+      activeRound.section = section;
+      byId("arcade-section").textContent = activeRound.track.sections[section];
+    }
+  }
   if (!listening) {
     expireMisses(now);
     if (feedback.textContent && now > firstNote - .45 && now > feedbackUntil) feedback.textContent = "";
@@ -441,8 +527,27 @@ function finish(skipped) {
   const summary = listening || skipped ? "" :
     score.toLocaleString() + " points · " + hits + "/" + notes.length + " notes · Best streak " + best;
   if (!birthdayRun) {
-    byId("last-run").textContent = summary;
-    byId("last-run").hidden = !summary;
+    const completedRound = activeRound;
+    activeRound = null;
+    let result = summary;
+    if (completedRound && summary) {
+      const {track, hard} = completedRound;
+      const accuracy = hits / notes.length;
+      const difficulty = hard ? "hard" : "standard";
+      const previous = bestRound(track, difficulty);
+      const hadHard = hardUnlocked(track);
+      (songResult[track.id] ||= {})[difficulty] = {
+        accuracy:Math.max(previous?.accuracy ?? 0, accuracy),
+        points:Math.max(previous?.points ?? 0, score)
+      };
+      saveProgress();
+      result = track.title + " · " + Math.round(accuracy * 100) + "% · " + summary;
+      if (!hadHard && hardUnlocked(track)) result += " · Hard Mode unlocked!";
+    }
+    if (completedRound) updateSongPicker();
+    byId("last-run").textContent = result;
+    byId("last-run").hidden = !result;
+    byId("menu-next").hidden = !completedRound || !result;
     showScreen("menu", "menu-title");
     return;
   }
@@ -475,7 +580,11 @@ function refreshMute() {
   recording.muted = muted;
   if (output) output.gain.setTargetAtTime(muted ? 0 : .72, context.currentTime, .035);
 }
+function updateMenuSnow() {
+  byId("menu-snow").hidden = !preferences.snow || currentScreen === "game";
+}
 function applyPreferences() {
+  updateMenuSnow();
   muted = !preferences.sound;
   refreshMute();
   byId("pads").classList[preferences.keys ? "remove" : "add"]("hide-key-labels");
@@ -505,7 +614,27 @@ byId("replay").onclick = () => showScreen("menu", "menu-title");
 byId("menu-play").onclick = () => start(false, false, false, true);
 byId("menu-listen").onclick = () => start(true, false, false, true);
 byId("menu-hard").onclick = () => start(false, false, true, true);
-byId("menu-options").onclick = () => showScreen("options", "options-title");
+for (const buttonId of ["cover-options", "menu-options"]) {
+  byId(buttonId).onclick = () => {
+    const screen = currentScreen;
+    byId("options-back").onclick = () => showScreen(screen, buttonId);
+    showScreen("options", "options-title");
+  };
+}
+for (const track of songLevels) {
+  const option = document.createElement("option");
+  option.value = track.id;
+  option.textContent = track.title;
+  byId("song-picker").append(option);
+}
+byId("song-picker").onchange = () => {
+  const track = songLevels.find(item => item.id === byId("song-picker").value);
+  if (track) selectSong(track);
+};
+byId("menu-next").onclick = () => {
+  selectSong(songLevels[(songLevels.indexOf(selectedSong) + 1) % songLevels.length]);
+  byId("menu-play").focus();
+};
 for (const buttonId of ["cover-help", "menu-help", "footer-help"]) {
   byId(buttonId).onclick = () => {
     const screen = currentScreen;
@@ -522,10 +651,8 @@ function refreshBirthdayAccess() {
     birthdayAccess === 1 ? "Happy Birthday is unlocked. The bonus code opens Hard Mode." :
     "Enter a birthday code to unlock Happy Birthday.";
   byId("birthday-access").textContent = message;
-  byId("menu-access").textContent = birthdayAccess === 2 ? "Both arcade difficulties are unlocked." :
-    birthdayAccess === 1 ? "Standard is unlocked. Use the bonus code for Hard Mode." :
-    "Use your standard code or bonus code to unlock the arcade.";
-  for (const id of ["cover-hard","menu-hard"]) byId(id).setAttribute("data-unlocked", birthdayAccess === 2);
+  byId("cover-hard").setAttribute("data-unlocked", birthdayAccess === 2);
+  updateSongPicker();
 }
 let redeemRequest;
 function openRedeem(required = 1, buttonId = currentScreen === "menu" ? "menu-gift" : "cover-gift") {
@@ -684,7 +811,6 @@ for (const screen of ["cover","menu"]) {
     showScreen("wardrobe", "wardrobe-title");
   };
 }
-byId("options-back").onclick = () => showScreen("menu", "menu-title");
 updateLook();
 applyPreferences();
 if (introDone || new URLSearchParams(location.search).get("mode") === "arcade") showScreen("menu");
@@ -700,6 +826,57 @@ byId("install").onclick = async () => {
   byId("install").hidden = true;
   await prompt.prompt();
 };
+const offlineStatus = byId("offline-status");
+const checkUpdates = byId("update-check");
+const applyUpdate = byId("update-reload");
+checkUpdates.disabled = true;
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-  navigator.serviceWorker.register("sw.js").catch(error => console.warn("Offline setup:", error));
+  let reloading = false;
+  function refreshOfflineStatus(registration) {
+    applyUpdate.hidden = !registration.waiting;
+    offlineStatus.textContent = registration.waiting ? "An update is ready. Apply it to reload the game." :
+      registration.active ? "Ready to play offline." : "Saving songs and artwork for offline play…";
+  }
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloading) location.reload();
+  });
+  navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(registration => {
+    const watch = worker => worker?.addEventListener("statechange", () => {
+      refreshOfflineStatus(registration);
+      if (worker.state === "redundant" && !registration.active) {
+        offlineStatus.textContent = "Offline setup didn’t finish. Check for updates to retry.";
+      }
+    });
+    registration.addEventListener("updatefound", () => watch(registration.installing));
+    watch(registration.installing);
+    refreshOfflineStatus(registration);
+    checkUpdates.disabled = false;
+    checkUpdates.onclick = async () => {
+      checkUpdates.disabled = true;
+      offlineStatus.textContent = "Checking for updates…";
+      try {
+        await registration.update();
+        refreshOfflineStatus(registration);
+        if (!registration.waiting && !registration.installing && registration.active) {
+          offlineStatus.textContent = "You’re up to date and ready to play offline.";
+        }
+      } catch {
+        offlineStatus.textContent = registration.active ?
+          "Update check unavailable. Saved songs are ready offline." :
+          "Update check unavailable. Try again when you’re online.";
+      } finally {
+        checkUpdates.disabled = false;
+      }
+    };
+    applyUpdate.onclick = () => {
+      if (!registration.waiting) return;
+      reloading = true;
+      applyUpdate.disabled = true;
+      registration.waiting.postMessage({type:"apply-update"});
+    };
+  }).catch(() => {
+    offlineStatus.textContent = "Offline setup couldn’t start. Reload when you’re online to retry.";
+  });
+} else {
+  offlineStatus.textContent = "Open this game from its website to enable offline play.";
 }
