@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#0d181a">
 <title>BEARWAREZ Builder</title>
 <link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -22,6 +23,18 @@
 <label class="field">Game title<input id="project-title" maxlength="52"></label>
 <label class="field">Description<textarea id="project-description" rows="2" maxlength="180"></textarea></label>
 <label class="field">Accent color<input id="accent" type="color"></label>
+<fieldset class="typography">
+<legend>Fonts</legend>
+<label class="field">Titles<select id="font-heading"></select></label>
+<label class="field">Body text<select id="font-body"></select></label>
+<label class="field">Buttons and rhythm keys<select id="font-controls"></select></label>
+<div id="font-sample" class="font-sample" aria-label="Font preview">
+<strong id="font-sample-title">AfterSignal</strong>
+<span>Choose a track and find the beat.</span>
+<span class="font-sample-keys" aria-label="A S D F">A S D F</span>
+</div>
+<button id="reset-fonts">Reset fonts</button>
+</fieldset>
 <label class="field">Cover art<input id="cover-file" class="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif"></label>
 <div class="actions"><button id="clear-cover">Remove cover</button><button id="blank">New blank project</button></div>
 </section>

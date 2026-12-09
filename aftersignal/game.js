@@ -1,10 +1,11 @@
 (() => {
   "use strict";
-  const {defaultConfig, normalize, demoChart} = window.BearRhythm;
+  const {defaultConfig, normalize, demoChart, applyTypography} = window.BearRhythm;
   const get = id => document.getElementById(id);
   const projectJSON = get("project");
   const project = normalize(projectJSON ? JSON.parse(projectJSON.textContent) : defaultConfig);
   document.title = project.title + " · BEARWAREZ";
+  applyTypography(document.querySelector(".game-type"),project.typography);
   document.documentElement.style.setProperty("--accent",project.accent);
   const rgb = project.accent.slice(1).match(/../g).map(channel=>parseInt(channel,16));
   const luminance = rgb.reduce((sum,value,i)=>sum+[.2126,.7152,.0722][i]*(value/255<=.04045?

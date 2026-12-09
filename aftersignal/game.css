@@ -25,6 +25,15 @@ details{margin-top:.85rem}summary{cursor:pointer;min-height:44px;align-content:c
 @media(max-height:480px) and (orientation:landscape){body:has(.session:not([hidden])) .top{margin-bottom:8px;padding-bottom:7px}.session .stage{height:43svh}.session .score{margin:.2rem 0}.pads button{min-height:43px}}
 
 .primary{color:var(--accent-ink,#192422)}
+.game-type{font-family:var(--project-body,system-ui,sans-serif)}
+.game-type h1,.game-type h2{font-family:var(--project-heading,system-ui,sans-serif);font-weight:var(--project-heading-weight,760);overflow-wrap:anywhere}
+.game-type .hero h1{letter-spacing:var(--project-heading-spacing,-.075em)}
+.game-type button{font-family:var(--project-controls,system-ui,sans-serif);font-weight:var(--project-controls-weight,760)}
+.typography{border:1px solid var(--line);border-radius:8px;margin:0 0 1rem;padding:.85rem;min-width:0}
+.typography legend{color:#f8e4cb;font-weight:750;padding-inline:.35rem}
+.font-sample{display:grid;gap:.4rem;margin:.75rem 0;padding:.8rem;min-width:0;border-radius:7px;background:#102023;overflow-wrap:anywhere;font-family:var(--project-body,system-ui,sans-serif)}
+.font-sample strong{font-family:var(--project-heading,system-ui,sans-serif);font-weight:var(--project-heading-weight,760);letter-spacing:var(--project-heading-spacing,-.075em);font-size:clamp(1.65rem,5vw,2.4rem);line-height:1.12}
+.font-sample-keys{font-family:var(--project-controls,system-ui,sans-serif);font-weight:var(--project-controls-weight,760);letter-spacing:.14em;color:#ffcf9a}
 .track-row .actions{justify-content:end}
 .track-row details{grid-column:1/-1;margin-top:0}
 .track-row details summary{min-height:37px}

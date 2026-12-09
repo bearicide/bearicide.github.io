@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const {defaultConfig,normalize,fromAudio,maxAudio,maxTrack} = window.BearRhythm;
+  const {defaultConfig,defaultTypography,fonts,applyTypography,normalize,fromAudio,maxAudio,maxTrack} = window.BearRhythm;
   const $ = id => document.getElementById(id);
   const title=$("project-title"), description=$("project-description"), accent=$("accent");
   const importStatus=$("import-status"), exportStatus=$("export-status"), preview=$("preview-frame");
@@ -9,6 +9,27 @@
   let project=normalize(defaultConfig), previewUrl, exportFiles, revision=0, audioLocked=false;
   let remoteAbort;
   const defaultSections=["Opening","Main section","Final section"];
+  const fontSample=$("font-sample");
+  const bundledFonts=new Map();
+  function refreshFonts(){
+    for(const [role, choice] of Object.entries(project.typography)) $("font-"+role).value=choice;
+    applyTypography(fontSample,project.typography);
+    $("font-sample-title").textContent=project.title.trim()||"Untitled station";
+  }
+  for(const role of Object.keys(defaultTypography)){
+    const select=$("font-"+role);
+    for(const [key,font] of Object.entries(fonts)) select.add(new Option(font.label,key));
+    select.onchange=()=>{
+      project.typography[role]=select.value;
+      refreshFonts();
+      edit();
+    };
+  }
+  $("reset-fonts").onclick=()=>{
+    project.typography={...defaultTypography};
+    refreshFonts();
+    edit();
+  };
   function edit() {
     revision++;
     if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
@@ -22,12 +43,14 @@
     description.value=project.description;
     accent.value=project.accent;
     document.documentElement.style.setProperty("--accent",accent.value);
+    refreshFonts();
     renderTracks();
     edit();
   }
   for(const [field,key] of [[title,"title"],[description,"description"],[accent,"accent"]]){
     field.addEventListener("input",()=>{
       project[key]=field.value;
+      if(field===title) refreshFonts();
       if(field===accent) document.documentElement.style.setProperty("--accent",accent.value);
       edit();
     });
@@ -225,6 +248,7 @@
     if(summary) project.description=summary.slice(0,180);
     title.value=project.title;
     description.value=project.description;
+    refreshFonts();
     if(pageTitle||summary) edit();
     const result=$("media-items");
     result.replaceChildren();
@@ -308,6 +332,23 @@
     }catch(error){importStatus.textContent=error.message;}
   };
   function filename(saved){return saved.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"bearwarez-rhythm";}
+  function bundleFont(key) {
+    if(!bundledFonts.has(key)){
+      const {label,file,license,range}=fonts[key];
+      const load=async name=>{
+        const response=await fetch("fonts/"+name);
+        if(!response.ok) throw Error("The Builder couldn’t load "+label+".");
+        return response;
+      };
+      const bundle=Promise.all([load(file).then(response=>response.blob()),load(license).then(response=>response.text())])
+        .then(async ([font,notice])=>{
+          const data=await asData(new Blob([font],{type:"font/ttf"}));
+          return {css:'@font-face{font-family:"'+label+'";src:url("'+data+'") format("truetype");font-weight:'+range+';font-display:swap}',notice};
+        }).catch(error=>{bundledFonts.delete(key);throw error;});
+      bundledFonts.set(key,bundle);
+    }
+    return bundledFonts.get(key);
+  }
   async function makeHTML(saved){
     if(!exportFiles){
       exportFiles=Promise.all(["index.html","game.css","common.js","game.js"].map(async path=>{
@@ -317,9 +358,14 @@
       })).catch(error=>{exportFiles=null;throw error;});
     }
     const [template,css,common,runtime]=await exportFiles;
+    const selected=new Set(Object.values(saved.typography).filter(key=>fonts[key].file));
+    const localFonts=await Promise.all([...selected].map(bundleFont));
+    const typeCSS=localFonts.map(font=>font.css).join("\n");
+    const notices=localFonts.map(font=>font.notice.replace(/-->/g,"—>")).join("\n\n");
     const serialized=JSON.stringify(saved).replace(/</g,"\\u003c");
     return template
-      .replace('<link rel="stylesheet" href="game.css">',()=>"<style>"+css+"</style>")
+      .replace('<link rel="stylesheet" href="game.css">',()=>"<style>"+typeCSS+"\n"+css+"</style>")
+      .replace(/<link[^>]+data-fonts>/g,()=>notices?"<!-- Bundled font licenses\n"+notices+"\n-->":"")
       .replace(/<link[^>]+data-hosted>|<script[^>]+data-hosted><\/script>/g,"")
       .replace(/<nav><a data-builder[\s\S]*?<\/nav>/,"")
       .replace('<script src="common.js"></script>',()=>'<script id="project" type="application/json">'+serialized+"</script>\n<script>"+common+"</script>")

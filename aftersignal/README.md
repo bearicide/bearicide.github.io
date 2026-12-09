@@ -9,7 +9,7 @@ AfterSignal is an original four-lane rhythm station with two demo tracks. Press 
 ## Build a project
 
 1. Start with the AfterSignal demo, choose **New blank project**, or import an existing project.
-2. Set the title, description, accent, and cover. Add audio files or import permitted media from a readable site. Each recording gets an onset-based draft chart for both difficulties.
+2. Set the title, description, accent, fonts, and cover. The font preview updates as you pick faces for titles, body text, and controls. Add audio files or import permitted media from a readable site. Each recording gets an onset-based draft chart for both difficulties.
 3. Rename, reorder, or remove tracks and edit their three section names. Play the preview.
 4. **Save project JSON** to resume editing later. **Export HTML** to publish or distribute an offline game. The exported HTML can also be reimported into the Builder.
 
@@ -27,3 +27,5 @@ Extract the ZIP into a folder. Serve it with any static server and open `index.h
 - `rhythm-project.example.json` is an importable example of the version-1 format.
 
 The project object uses `format: "bearwarez-rhythm"`, `version: 1`, title, description, a six-digit hex accent, an optional embedded cover, and a tracks array. Each custom track has an id, title, duration in seconds, an embedded audio data URL, three section names, and `standard` and `hard` arrays. Each chart event is `[secondsFromStart, laneIndex]`, with lane indexes 0–3 mapping to A, S, D, F. The two built-in tracks use a `demo` value of 0 or 1 in place of embedded audio and chart arrays.
+
+The optional `typography` object takes `heading`, `body`, and `controls` values from `system`, `oxanium`, `lexend`, `bangers`, `gloock`, `instrument`, or `mono`. Older projects use Station Sans by default. Exported HTML embeds the selected fonts and their licenses.

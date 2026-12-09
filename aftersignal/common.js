@@ -2,10 +2,20 @@
   "use strict";
   const maxAudio = 20 * 1024 * 1024;
   const maxTrack = 180;
+  const fonts = {
+    system:{label:"Station Sans",stack:"system-ui, sans-serif",weight:760},
+    oxanium:{label:"Oxanium",file:"oxanium.ttf",license:"Oxanium-OFL.txt",range:"200 800",weight:760,stack:'"Oxanium", system-ui, sans-serif'},
+    lexend:{label:"Lexend",file:"lexend.ttf",license:"Lexend-OFL.txt",range:"100 900",weight:760,stack:'"Lexend", system-ui, sans-serif'},
+    bangers:{label:"Bangers",file:"bangers.ttf",license:"Bangers-OFL.txt",range:"400",weight:400,stack:'"Bangers", system-ui, sans-serif'},
+    gloock:{label:"Gloock",file:"gloock.ttf",license:"Gloock-OFL.txt",range:"400",weight:400,stack:'"Gloock", Georgia, serif'},
+    instrument:{label:"Instrument Serif",file:"instrumentserif.ttf",license:"InstrumentSerif-OFL.txt",range:"400",weight:400,stack:'"Instrument Serif", Georgia, serif'},
+    mono:{label:"Space Mono",file:"spacemono.ttf",license:"SpaceMono-OFL.txt",range:"400",weight:400,stack:'"Space Mono", ui-monospace, monospace'},
+  };
+  const defaultTypography = {heading:"system", body:"system", controls:"system"};
   const defaultConfig = {
     format:"bearwarez-rhythm", version:1, title:"AfterSignal",
     description:"Tune in to the late shift. Four lanes, two frequencies.",
-    accent:"#feba73", cover:"",
+    accent:"#feba73", cover:"", typography:{...defaultTypography},
     tracks:[
       {id:"carrier", title:"Carrier Drift", demo:0, duration:24, sections:["Acquisition","Modulation","Return"]},
       {id:"static", title:"Static Bloom", demo:1, duration:23.08, sections:["Warm-up","Overdrive","Fadeout"]}
@@ -45,9 +55,22 @@
       if (demo === undefined && (!standard.length || !hard.length)) throw Error("A track is missing playable charts.");
       return {id,title:text(track.title,64)||"Untitled track",duration,sections,...(demo===undefined?{audio,standard,hard}:{demo})};
     });
+    const typography = {...defaultTypography};
+    for (const role of Object.keys(typography)) {
+      const choice=project.typography?.[role];
+      if (typeof choice==="string" && Object.hasOwn(fonts,choice)) typography[role]=choice;
+    }
     return {format:project.format,version:1,title:text(project.title,52)||"Untitled station",
       description:text(project.description,180),accent:/^#[\da-f]{6}$/i.test(project.accent)?project.accent:"#feba73",
-      cover:data(project.cover,imageData,2800000),tracks};
+      cover:data(project.cover,imageData,2800000),typography,tracks};
+  }
+  function applyTypography(element, typography) {
+    for (const [role, choice] of Object.entries(typography)) {
+      const font=fonts[choice];
+      element.style.setProperty("--project-"+role,font.stack);
+      element.style.setProperty("--project-"+role+"-weight",String(font.weight));
+    }
+    element.style.setProperty("--project-heading-spacing",typography.heading==="system"?"-.075em":"-.028em");
   }
   function demoChart(track, hard) {
     const beat = track.demo ? 60/104 : .6;
@@ -93,5 +116,5 @@
     }
     return {standard:make(false),hard:make(true)};
   }
-  window.BearRhythm = {maxAudio,maxTrack,defaultConfig,normalize,demoChart,fromAudio};
+  window.BearRhythm = {maxAudio,maxTrack,defaultConfig,defaultTypography,fonts,applyTypography,normalize,demoChart,fromAudio};
 })();

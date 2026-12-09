@@ -5,6 +5,11 @@
   "description": "Tune in to the late shift. Four lanes, two frequencies.",
   "accent": "#feba73",
   "cover": "",
+  "typography": {
+    "heading": "system",
+    "body": "system",
+    "controls": "system"
+  },
   "tracks": [
     {
       "id": "carrier",
