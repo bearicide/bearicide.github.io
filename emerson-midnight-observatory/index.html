@@ -480,6 +480,8 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 .cover-content{min-width:0;padding-block:6px}
 #cover h1{font-size:clamp(2.9rem,5.6vw,5.7rem);line-height:1.02;margin-top:0}
 #cover .actions{margin-top:.75rem}
+#cover .menu-utilities{grid-template-columns:repeat(2,minmax(0,1fr))}
+#options #settings-fonts::before,#options #options-back::before{display:none}
 #cover-arcade{grid-column:1/-1}
 .advanced-options{margin:1rem 0;border-top:1px solid var(--panel-edge);padding-top:.65rem}
 .advanced-options summary{min-height:44px;display:list-item;align-content:center;cursor:pointer}
@@ -495,7 +497,7 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 @media(max-width:790px) and (orientation:portrait),(max-width:600px){
   #cover{grid-template-columns:minmax(0,1fr);gap:14px}
   #cover h1 br{display:none}
-  #cover h1 em::before{content:" "}
+  #cover h1 em{margin-inline-start:.23em}
   #cover h1{font-size:clamp(2rem,8vw,3.6rem)}
 }
 @media(prefers-reduced-motion:reduce){.menu-snow{display:none}}

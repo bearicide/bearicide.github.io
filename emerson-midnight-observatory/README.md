@@ -1,19 +1,22 @@
 # Emerson’s Midnight Observatory
 
-Open the GitHub Pages game at [Midnight Observatory](https://bearicide.github.io/emerson-midnight-observatory/). For local development, serve this directory over HTTP and open the resulting localhost URL.
+- [Play Birthday Edition](https://bearicide.github.io/emerson-midnight-observatory/?mode=birthday) opens the birthday title screen, including on devices that have played before.
+- [Play Arcade](https://bearicide.github.io/emerson-midnight-observatory/?mode=arcade) opens the five-song Arcade menu.
+
+## Birthday Edition ZIP
+
+Extract the whole ZIP and open `Emerson-Sweet-16-Birthday-Edition.html` in a browser. The file contains the birthday recording, charts, fonts, artwork, and character creator. No installation or first online load is required for the downloaded HTML. On phones that show only a file preview, use the hosted Birthday Edition link. On iPhone or iPad, the easiest route is the hosted link in Safari.
+
+The first birthday code unlocks the recording and **Listen Only**. The bonus code also unlocks the Birthday Hard arrangement. Either case works and dashes are optional. **See surprise** takes you directly to the finale during the birthday song. Game unlocks are saved by the browser where storage is available. The standalone file saves separately from the hosted game.
 
 ## Arcade
 
-Select **Open Arcade** from the title screen or use the [direct Arcade link](https://bearicide.github.io/emerson-midnight-observatory/?mode=arcade). Standard is available immediately. Hit at least 70% of the notes on a song to open its Hard chart, or enter the bonus birthday code to open all five. Each round has three sections and uses a 42–46 second excerpt of the recording. Listen only plays the same excerpt. Best scores save in this browser.
+Choose a song from the Arcade Menu. Standard is available immediately. Hit at least 70% of a song’s notes on Standard to unlock its Hard chart, or use the bonus birthday code to unlock all five Hard charts. Each round lasts 42–46 seconds, and best scores save in the browser.
 
-Tap the lanes or pads, or press **A**, **S**, **D**, and **F** from left to right when the notes reach the white line.
+Press **A**, **S**, **D**, and **F** from left to right, or tap the matching lane or pad when the note reaches the white line.
 
-## Birthday Edition
+## Hosted offline play
 
-The first birthday code opens the birthday recording. The bonus code also opens the dedicated Hard arrangement. Codes accept either case and optional dashes. Use **See surprise** to skip to the birthday finale at any time during the birthday song.
+In the hosted game, visit online once. Open **Settings → Advanced options** and wait for **Ready to play offline** before disconnecting. This panel also checks for and applies updates while keeping local scores and preferences. For local development, serve this directory over HTTP and open its localhost URL.
 
-## Settings and offline play
-
-**Create a character** saves the avatar setup locally. **Fonts** changes titles, subtitles, and buttons. **Menu snow** toggles the snowfall. Decorative motion follows the device’s reduced-motion setting.
-
-Visit online once and wait for **Settings → Advanced options** to show **Ready to play offline**. This panel also checks for and applies updates without clearing scores or settings.
+**Create a character** saves your avatar on this device. **Fonts** changes the typefaces, and **Menu snow** toggles snowfall. Decorative motion follows the device’s reduced-motion setting.

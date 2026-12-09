@@ -816,7 +816,8 @@ for (const screen of ["cover","menu"]) {
 }
 updateLook();
 applyPreferences();
-if (introDone || new URLSearchParams(location.search).get("mode") === "arcade") showScreen("menu");
+const launchMode = new URLSearchParams(location.search).get("mode");
+if (launchMode === "arcade" || (launchMode !== "birthday" && introDone)) showScreen("menu");
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
   installPrompt = event;
