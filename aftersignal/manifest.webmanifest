@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "AfterSignal · BEARWAREZ Rhythm",
+  "short_name": "AfterSignal",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d181a",
+  "theme_color": "#0d181a",
+  "icons": [
+    {"src":"icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"}
+  ]
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d181a">
+<title>AfterSignal · BEARWAREZ</title>
+<link rel="stylesheet" href="game.css">
+<link rel="manifest" href="manifest.webmanifest" data-hosted>
+<link rel="icon" href="icon-192.png" data-hosted>
+<link rel="apple-touch-icon" href="icon-192.png" data-hosted>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><span class="brand">BEARWAREZ</span><nav><a data-builder href="builder.html">Open Builder</a></nav></header>
+<div id="menu" class="studio">
+<section class="hero">
+<div class="signal" aria-hidden="true"><img id="cover" alt="" hidden></div>
+<h1 id="title" tabindex="-1">AfterSignal</h1>
+<p id="description"></p>
+</section>
+<section class="panel" aria-labelledby="playlist">
+<p class="eyebrow">Rhythm station</p>
+<h2 id="playlist">Track selector</h2>
+<label class="field">Track<select id="tracks"></select></label>
+<label class="field">Difficulty<select id="difficulty"><option value="standard">Standard</option><option value="hard">Hard</option></select></label>
+<p id="track-info" class="description"></p>
+<div class="actions"><button id="play" class="primary">Play track</button><button id="listen">Listen only</button></div>
+<p id="record" class="status" aria-live="polite"></p>
+<p id="result" role="status" hidden></p>
+<div class="actions"><button id="next" hidden>Next track</button></div>
+<details><summary>How to play</summary><p>Press A, S, D, and F, or tap its lane, as each note crosses the colored line. Standard and Hard scores save separately in this browser.</p></details>
+</section>
+</div>
+<section id="session" class="session" aria-labelledby="now-playing" hidden>
+<div class="session-bar"><div><h2 id="now-playing"></h2><p id="section"></p></div><button id="end">Back to tracks</button></div>
+<progress id="progress" value="0" max="1" aria-label="Track progress"></progress>
+<div id="stage" class="stage"><div id="judgment" class="judgment" aria-hidden="true"></div></div>
+<div id="pads" class="pads"></div>
+<p id="score" class="score">Score 0 · Streak 0</p>
+</section>
+</main>
+<script src="common.js"></script>
+<script src="game.js"></script>
+<script src="offline.js" data-hosted></script>
+</body>
+</html>

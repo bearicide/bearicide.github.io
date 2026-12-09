@@ -1,0 +1,32 @@
+{
+  "format": "bearwarez-rhythm",
+  "version": 1,
+  "title": "AfterSignal",
+  "description": "Tune in to the late shift. Four lanes, two frequencies.",
+  "accent": "#feba73",
+  "cover": "",
+  "tracks": [
+    {
+      "id": "carrier",
+      "title": "Carrier Drift",
+      "demo": 0,
+      "duration": 24,
+      "sections": [
+        "Acquisition",
+        "Modulation",
+        "Return"
+      ]
+    },
+    {
+      "id": "static",
+      "title": "Static Bloom",
+      "demo": 1,
+      "duration": 23.08,
+      "sections": [
+        "Warm-up",
+        "Overdrive",
+        "Fadeout"
+      ]
+    }
+  ]
+}
