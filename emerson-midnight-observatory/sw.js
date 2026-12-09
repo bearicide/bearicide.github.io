@@ -1,5 +1,5 @@
 const prefix = "emerson-bearbeats-";
-const cacheName = prefix + "v27";
+const cacheName = prefix + "v28";
 const core = ["./", "index.html", "game.js", "manifest.webmanifest",
   "observatory.jpg", "wardrobe.js", "icon-192.png", "icon-512.png",
   "unifraktur.ttf", "cormorant.ttf", "bangers.ttf", "gloock.ttf", "interface-art.png", "button-faces.png", "creator-outfits.png",

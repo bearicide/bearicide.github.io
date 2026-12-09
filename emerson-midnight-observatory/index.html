@@ -471,10 +471,10 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 <main>
 <header class="site-header"><div class="site-identity"><span class="site-crest" aria-hidden="true"></span><div class="site-wordmark"><span class="brand">BearBeats</span><span class="site-name">Midnight Observatory</span></div></div><div class="toolbar" aria-label="Game controls"><button id="mute" class="secondary" data-icon="listen" aria-pressed="false">Sound on</button><button id="install" class="secondary" hidden>Install</button></div></header>
 <section class="cover" id="cover" aria-labelledby="title">
-<div><h1 id="title">Emerson's<br><em>Sweet 16</em></h1>
+<div><h1 id="title" tabindex="-1">Emerson's<br><em>Sweet 16</em></h1>
 <p id="birthday-access">Enter your birthday code to unlock “Happy Birthday.”</p>
 <div class="actions track-actions"><button id="start" data-icon="play">Play Happy Birthday</button><button id="listen" class="secondary" data-icon="listen">Listen only</button><button id="cover-hard" class="secondary" data-icon="moon">Hard Mode</button></div>
-<div class="actions menu-utilities"><button id="cover-gift" class="secondary" data-icon="gift">Redeem a code</button><button id="cover-create" class="secondary" data-icon="wardrobe">Create a character</button><button id="cover-help" class="secondary" data-icon="help">How to play</button></div>
+<div class="actions menu-utilities"><button id="cover-gift" class="secondary" data-icon="gift">Redeem a code</button><button id="cover-create" class="secondary" data-icon="wardrobe">Create a character</button><button id="cover-help" class="secondary" data-icon="help">How to play</button><button id="cover-arcade" class="secondary" data-icon="home">Arcade Menu</button></div>
 <small>Use A, S, D, F from left to right, or tap the lanes. <span class="scene-sticker" data-reaction="saturn" aria-hidden="true"></span></small></div>
 </section>
 <section class="game" id="game" aria-label="Birthday rhythm game" hidden>
@@ -490,11 +490,11 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 <p id="results"></p><div class="actions"><button id="replay" class="secondary" data-icon="home">Continue to main menu</button></div></div>
 </section>
 <section class="menu-panel" id="menu" aria-labelledby="menu-title" hidden>
-<h2 id="menu-title" tabindex="-1">Main Menu</h2>
+<h2 id="menu-title" tabindex="-1">Arcade Menu</h2>
 <p class="menu-character"><span class="scene-sticker" data-reaction="cat" aria-hidden="true"></span><span id="player-summary"></span></p><p id="last-run" role="status" hidden></p>
 <p id="menu-access" role="status"></p>
-<div class="actions track-actions"><button id="menu-play" data-icon="play">Play Happy Birthday</button><button id="menu-listen" class="secondary" data-icon="listen">Listen only</button><button id="menu-hard" class="secondary" data-icon="moon">Hard Mode</button></div>
-<div class="actions menu-utilities"><button id="menu-gift" class="secondary" data-icon="gift">Redeem a code</button><button id="menu-create" class="secondary" data-icon="wardrobe">Create a character</button><button id="menu-options" class="secondary" data-icon="settings">Settings</button><button id="menu-fonts" class="secondary">Fonts</button><button id="menu-help" class="secondary" data-icon="help">Help &amp; FAQ</button></div>
+<div class="actions track-actions"><button id="menu-play" data-icon="play">Play Standard</button><button id="menu-listen" class="secondary" data-icon="listen">Listen only</button><button id="menu-hard" class="secondary" data-icon="moon">Hard Mode</button></div>
+<div class="actions menu-utilities"><button id="menu-gift" class="secondary" data-icon="gift">Redeem a code</button><button id="menu-create" class="secondary" data-icon="wardrobe">Create a character</button><button id="menu-options" class="secondary" data-icon="settings">Settings</button><button id="menu-fonts" class="secondary">Fonts</button><button id="menu-birthday" class="secondary" data-icon="gift">Birthday Edition</button><button id="menu-help" class="secondary" data-icon="help">Help &amp; FAQ</button></div>
 </section>
 <section class="menu-panel" id="fonts" aria-labelledby="fonts-title" hidden>
 <h2 id="fonts-title" tabindex="-1">Fonts</h2>
@@ -526,7 +526,7 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 <div class="help-block"><h3>FAQ</h3>
 <details><summary>What do the birthday codes unlock?</summary><p>The first code unlocks the standard song. The bonus code unlocks both modes. Hard Mode has more notes, faster scrolling, and tighter timing. Unlocks save in this browser.</p></details>
 <details><summary>How do I make a character?</summary><p>Choose Create a character on the title screen or main menu. Pick your outfit, hairstyle, and colors. Your character saves on this device and appears during play.</p></details>
-<details><summary>Can I replay the song?</summary><p>Choose Play Happy Birthday from the main menu. Listen only plays the same song without scoring.</p></details>
+<details><summary>What’s the difference between Arcade and Birthday Edition?</summary><p>Arcade plays the Observatory Mix and returns to the menu. Birthday Edition plays the birthday tracks and ends with the birthday surprise. Both versions offer Standard, Hard Mode, and Listen only.</p></details>
 <details><summary>What if the audio cuts out?</summary><p>Check Sound in the top bar. If audio is unavailable during a run, you can still play by following the white line.</p></details>
 <details><summary>Can I play offline?</summary><p>The standalone file works offline. The installed web app works offline after its first successful online load.</p></details>
 </div></div>
@@ -560,7 +560,7 @@ button,.gift,.pads kbd,.options-list label,.font-field select{
 <div class="actions"><button id="settings-fonts" data-icon="wardrobe">Fonts</button></div>
 <button id="options-back" class="secondary">Back to main menu</button>
 </section>
-<footer class="site-footer"><span>Made by Bearicide Productions</span><nav id="footer-nav" aria-label="Footer navigation"><button id="footer-menu" class="secondary" data-icon="home" hidden>Main menu</button><button id="footer-fonts" class="secondary">Fonts</button><button id="footer-help" class="secondary" data-icon="help">Help &amp; FAQ</button></nav></footer>
+<footer class="site-footer"><span>Made by Bearicide Productions</span><nav id="footer-nav" aria-label="Footer navigation"><button id="footer-menu" class="secondary" data-icon="home" hidden>Arcade Menu</button><button id="footer-fonts" class="secondary">Fonts</button><button id="footer-help" class="secondary" data-icon="help">Help &amp; FAQ</button></nav></footer>
 </main>
 <script src="wardrobe.js"></script>
 <script src="game.js"></script>

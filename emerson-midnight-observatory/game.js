@@ -23,12 +23,18 @@ const melody = [
 ];
 const chords = [[48,55,60,64],[43,55,59,62],[45,52,57,60],[41,53,57,60],
   [48,55,60,64],[43,55,59,62],[41,53,57,60],[43,55,59,62],[48,55,60,64]];
+// Original Observatory mix, using the same note grid and four-lane controls.
+const arcadePitches = [64,67,72,76,74,71,67,72,76,79,76,72,69,72,76,81,79,77,72,74,77,76,72,67,60];
+const arcadeMelody = melody.map(([step, , length, lane], index) =>
+  [step, arcadePitches[index], length, (lane + Math.floor(index / 4)) % 4]
+);
 const hardAccents = [
   [1.5,0],[2.5,3],[3.5,1],[4.5,3],[5,0],[5.5,2],
   [7.5,1],[8.5,2],[9.5,0],[10.5,3],[11,0],[11.5,2],
   [13.5,1],[14.5,3],[15.5,2],[16.5,3],[17.5,0],
   [19.5,3],[20.5,1],[21.5,0],[22,1],[22.75,2]
 ];
+const arcadeAccents = hardAccents.map(([step, lane]) => [step, step === 22 ? 3 : lane]);
 const lanes = [];
 const pads = [];
 const strikeZones = [];
@@ -98,7 +104,7 @@ function showScreen(screen, focusId) {
   currentScreen = screen;
   for (const id of ["cover","game","finale","menu","help","wardrobe","options","redeem","fonts"]) byId(id).hidden = id !== screen;
   byId("footer-nav").hidden = ["game","help","redeem","fonts"].includes(screen);
-  byId("footer-menu").hidden = !introDone || screen === "menu";
+  byId("footer-menu").hidden = screen === "menu";
   if (changed) window.scrollTo?.(0, 0);
   if (focusId) byId(focusId).focus({preventScroll:true});
 }
@@ -163,21 +169,21 @@ function tone(midi, at, length, level, type, detune = 0, destination = mix) {
   voice.start(at);
   voice.stop(at + length + .08);
 }
-function arrange(hard) {
+function arrange(trackMelody, accents) {
   const delay = context.createDelay();
   const wet = context.createGain();
   delay.delayTime.value = beat * .75;
   wet.gain.value = .21;
   delay.connect(wet).connect(mix);
-  melody.forEach(([step, pitch, length]) => {
+  trackMelody.forEach(([step, pitch, length]) => {
     const time = startAt + firstNote + step * beat;
     tone(pitch, time, length * beat, .15, "triangle");
     tone(pitch + 12, time, length * beat * .58, .038, "sine", 3);
     tone(pitch, time, length * beat * .72, .081, "triangle", -5, delay);
   });
-  if (hard) {
+  if (accents.length) {
     const accentPitches = [92, 96, 97, 93];
-    hardAccents.forEach(([step, lane]) => {
+    accents.forEach(([step, lane]) => {
       tone(accentPitches[lane], startAt + firstNote + step * beat, .07, .033, "triangle");
     });
   }
@@ -206,7 +212,7 @@ function arrange(hard) {
   });
 }
 
-async function start(isListening, isBirthday = !introDone, hard = false) {
+async function start(isListening, isBirthday = !introDone, hard = false, arcade = false) {
   if (playing || starting) return;
   if (birthdayAccess < (hard ? 2 : 1)) {
     openRedeem(hard ? 2 : 1, hard ? (currentScreen === "menu" ? "menu-hard" : "cover-hard") : currentScreen === "menu" ?
@@ -215,12 +221,16 @@ async function start(isListening, isBirthday = !introDone, hard = false) {
   }
   starting = true;
   birthdayRun = isBirthday;
+  const trackMelody = arcade ? arcadeMelody : melody;
+  const accents = hard ? (arcade ? arcadeAccents : hardAccents) : [];
+  const useBirthdayRecording = !arcade && !hard;
+  const trackTitle = arcade ? "Observatory Mix" : "Happy Birthday";
   runEnd = songEnd;
   usingRecording = false;
   usingMediaElement = false;
   let recordingFailed = false;
   let resumeTimer;
-  if (!hard && !canFetchRecording && typeof recording.play === "function") {
+  if (useBirthdayRecording && !canFetchRecording && typeof recording.play === "function") {
     try {
       recording.currentTime = 0;
       recording.muted = muted;
@@ -250,7 +260,7 @@ async function start(isListening, isBirthday = !introDone, hard = false) {
       if (context.state !== "running") throw new Error("Audio unavailable");
       mix = context.createGain();
       mix.connect(output);
-      if (!hard && canFetchRecording) {
+      if (useBirthdayRecording && canFetchRecording) {
         try {
           const buffer = await Promise.race([
             prepareRecording(),
@@ -272,7 +282,7 @@ async function start(isListening, isBirthday = !introDone, hard = false) {
       }
       if (!usingRecording) {
         startAt = context.currentTime + .08;
-        arrange(hard);
+        arrange(trackMelody, accents);
       }
     }
   } catch {
@@ -290,25 +300,25 @@ async function start(isListening, isBirthday = !introDone, hard = false) {
   hitWindow = hard ? .105 : .19;
   perfectWindow = hard ? .05 : .085;
   score = streak = best = hits = feedbackUntil = 0;
-  const chart = usingRecording ? recordingChart : melody.map(([step, , , lane]) => [firstNote + step * beat, lane]);
+  const chart = usingRecording ? recordingChart : trackMelody.map(([step, , , lane]) => [firstNote + step * beat, lane]);
   notes = chart.map(([time, lane]) => ({time, lane, done:false, element:null}));
   if (hard) {
-    for (const [step, lane] of hardAccents) {
+    for (const [step, lane] of accents) {
       notes.push({time:firstNote + step * beat, lane, done:false, element:null});
     }
     notes.sort((a,b) => a.time - b.time);
   }
-  byId("track-name").textContent = hard ? "Happy Birthday · Hard Mode" : "Now playing · Happy Birthday";
+  byId("track-name").textContent = hard ? trackTitle + " · Hard Mode" : "Now playing · " + trackTitle;
   byId("skip").textContent = birthdayRun ? "See surprise" : "End run";
   byId("run-character").hidden = !preferences.portrait;
   showScreen("game", "skip");
   stageHeight = stage.clientHeight;
-  byId("hint").textContent = listening ? "Listening to the birthday track." :
+  byId("hint").textContent = listening ? "Listening to " + trackTitle + "." :
     "When a note reaches the white line, tap anywhere in its lane or press the key below it.";
   if (recordingFailed && mix) byId("hint").textContent = "The recording couldn’t load. Playing the arcade version.";
   if (!mix && !usingRecording) byId("hint").textContent = listening ? "Audio unavailable. Continue to the end at any time." :
     "Audio unavailable. You can still play using the white timing line.";
-  showReaction(listening ? "Happy Birthday" : "Get ready", listening ? (mix || usingRecording ? "music" : "sleep") : "skull");
+  showReaction(listening ? trackTitle : "Get ready", listening ? (mix || usingRecording ? "music" : "sleep") : "skull");
   refreshScore();
   playing = true;
   frameId = requestAnimationFrame(frame);
@@ -485,14 +495,16 @@ byId("mute").onclick = () => {
   applyPreferences();
   saveProgress();
 };
-byId("start").onclick = () => start(false);
-byId("cover-hard").onclick = () => start(false, undefined, true);
-byId("listen").onclick = () => start(true);
+byId("start").onclick = () => start(false, true);
+byId("cover-hard").onclick = () => start(false, true, true);
+byId("listen").onclick = () => start(true, true);
+byId("cover-arcade").onclick = () => showScreen("menu", "menu-title");
+byId("menu-birthday").onclick = () => showScreen("cover", "title");
 byId("skip").onclick = () => finish(true);
 byId("replay").onclick = () => showScreen("menu", "menu-title");
-byId("menu-play").onclick = () => start(false, false);
-byId("menu-listen").onclick = () => start(true, false);
-byId("menu-hard").onclick = () => start(false, false, true);
+byId("menu-play").onclick = () => start(false, false, false, true);
+byId("menu-listen").onclick = () => start(true, false, false, true);
+byId("menu-hard").onclick = () => start(false, false, true, true);
 byId("menu-options").onclick = () => showScreen("options", "options-title");
 for (const buttonId of ["cover-help", "menu-help", "footer-help"]) {
   byId(buttonId).onclick = () => {
@@ -510,7 +522,9 @@ function refreshBirthdayAccess() {
     birthdayAccess === 1 ? "Happy Birthday is unlocked. The bonus code opens Hard Mode." :
     "Enter a birthday code to unlock Happy Birthday.";
   byId("birthday-access").textContent = message;
-  byId("menu-access").textContent = message;
+  byId("menu-access").textContent = birthdayAccess === 2 ? "Both arcade difficulties are unlocked." :
+    birthdayAccess === 1 ? "Standard is unlocked. Use the bonus code for Hard Mode." :
+    "Use your standard code or bonus code to unlock the arcade.";
   for (const id of ["cover-hard","menu-hard"]) byId(id).setAttribute("data-unlocked", birthdayAccess === 2);
 }
 let redeemRequest;
@@ -673,7 +687,7 @@ for (const screen of ["cover","menu"]) {
 byId("options-back").onclick = () => showScreen("menu", "menu-title");
 updateLook();
 applyPreferences();
-if (introDone) showScreen("menu");
+if (introDone || new URLSearchParams(location.search).get("mode") === "arcade") showScreen("menu");
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
   installPrompt = event;
