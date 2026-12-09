@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#130f23">
+<meta name="robots" content="noindex,nofollow">
+<title>Emerson’s Sweet 16 · BearBeats</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<style>
+:root{color-scheme:dark;--ink:#130f23;--paper:#fff4de;--dim:#c9bddb;--mint:#aef6d5;--violet:#b99afe}
+*{box-sizing:border-box}body{margin:0;color:var(--paper);background:#0c0915;font:16px/1.5 system-ui,sans-serif}button,a{touch-action:manipulation}button,.gift{font:inherit;font-weight:800;background:var(--mint);color:#161222;border:0;border-radius:.45rem;padding:.78rem 1.15rem;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}button.secondary{background:#28203d;color:var(--paper);border:1px solid #665487}[hidden]{display:none!important}
+main{max-width:1150px;margin:auto;padding:clamp(12px,3vw,36px)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{font-weight:950;letter-spacing:.16em;text-transform:uppercase;font-size:.83rem;color:var(--mint)}.toolbar{display:flex;gap:8px}.toolbar button{padding:.4rem .7rem;font-size:.83rem}
+.cover,.finale{isolation:isolate;position:relative;border:1px solid #685586;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 80% 25%,#473369,#130f23 65%);min-height: min(660px,80svh);display:grid;align-items:center;padding:clamp(24px,6vw,78px)}.cover:before,.finale:before{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(90deg,#100b1dea 0%,#100b1db8 36%,transparent 90%),url("../observatory.jpg") 65% center/cover}.eyebrow{font-size:.82rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase;color:var(--mint)}h1,h2{font-family:Georgia,serif;line-height:.88;letter-spacing:-.065em;margin:.16em 0 .22em;font-weight:700}h1{font-size:clamp(3rem,9vw,7.7rem)}h2{font-size:clamp(3rem,7vw,6rem)}h1 em{font-weight:400;color:#f5d998}p{max-width:40ch;color:var(--dim)}.actions{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.4rem}.cover small,.finale small{display:block;color:var(--dim);margin-top:.9rem}
+.game{max-width:640px;margin:auto}.hud{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:.85rem}.hud b{color:var(--mint);font-variant-numeric:tabular-nums}.progress{height:5px;width:100%;border:0;display:block;accent-color:var(--mint);margin-bottom:9px}.stage{position:relative;height:clamp(185px,49svh,495px);overflow:hidden;border:1px solid #685586;border-radius:12px 12px 0 0;background:linear-gradient(#120e23c9,#160d28b8),url("../observatory.jpg") center/cover,#1b132a}.lanes,.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.lanes{position:absolute;inset:0}.lane{position:relative;overflow:hidden;border-right:1px solid #c6afff33;background:color-mix(in srgb,var(--color) 6%,transparent)}.lane:last-child{border-right:0}.lane:after{content:"";position:absolute;left:0;right:0;top:82%;height:3px;background:var(--color);box-shadow:0 0 14px var(--color)}.note{pointer-events:none;position:absolute;top:0;left:17%;width:66%;height:22px;border-radius:7px;background:var(--color);box-shadow:0 0 16px color-mix(in srgb,var(--color) 62%,transparent);display:grid;place-items:center;color:#191024;font-size:.8rem;font-weight:950}.pads button{min-height:58px;border-radius:0 0 8px 8px;border:1px solid #18121e;background:var(--color);color:#171020;padding:.35rem;font-size:1.15rem;touch-action:none}.pads button.active{background:white}.pads kbd{font:inherit;font-size:.75rem;margin-left:.35em}.feedback{position:absolute;z-index:2;inset:38% 0 auto;text-align:center;font-size:clamp(1.6rem,5vw,2.65rem);font-weight:950;text-shadow:0 2px 12px #090513;pointer-events:none}.hint{text-align:center;margin:.65rem auto;font-size:.85rem}.finale{min-height:70svh}.gift{display:inline-block;text-decoration:none}.finale .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}.confetti i{position:absolute;top:-10%;color:var(--tint);animation:fall 3.5s var(--delay) ease-in both}@keyframes fall{to{transform:translate(var(--drift),85svh) rotate(300deg);opacity:0}}footer{margin-top:16px;color:var(--dim);text-align:center;font-size:.8rem}
+@media(max-width:580px){.cover,.finale{align-items:end;padding:25px;min-height:72svh}.cover:before,.finale:before{background:linear-gradient(0deg,#100b1d 5%,#100b1de0 35%,transparent 90%),url("../observatory.jpg") 67% top/auto 83% no-repeat}.eyebrow{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+header{padding:.35rem .15rem .8rem;border-bottom:1px solid #35264c}
+.brand{display:flex;align-items:center;gap:.65rem}.brand:before{content:"✦";display:grid;place-items:center;width:30px;height:30px;border:1px solid #6d5697;border-radius:50%;color:#f5d998}
+.cover,.finale{border-radius:8px;box-shadow:0 18px 48px #05030d80}
+.cover:after,.finale:after{content:"";position:absolute;inset:10px;border:1px solid #c5a9f340;border-radius:4px;pointer-events:none}
+.cover h1 em,.finale h2{color:#f5d998;text-shadow:0 3px 0 #301c44}
+.cover:before,.finale:before{background-position:center,66% center}
+.eyebrow{display:flex;align-items:center;gap:.7em}.eyebrow:before{content:"✧";color:#f5d998;font-size:1.35em}
+.actions button,.gift{border-radius:5px}.actions button:not(.secondary),.gift{box-shadow:0 3px 0 #548574}
+.hud{min-height:44px;padding:0 .25rem}.hud button{padding:.4rem .65rem;font-size:.8rem}.track{font-size:.69rem;font-weight:850;color:#f5d998;letter-spacing:.15em;text-transform:uppercase;margin:0 .25rem .3rem}
+.stage{isolation:isolate;contain:layout paint;background:radial-gradient(ellipse at 50% 6%,#30204d,#130e22 68%);border-color:#735d99}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 47px,#cdb4ff12 47px 48px);pointer-events:none}
+.lane:after{height:4px;box-shadow:none;opacity:.8}
+.note{left:12%;width:76%;border-radius:4px;border:1px solid #ffffffe0;box-shadow:none;will-change:transform}
+.pads button{min-height:64px;border-width:1px 2px 4px;border-bottom-color:color-mix(in srgb,var(--color) 48%,#1b102b);font-weight:950}
+.pads button.active{border-bottom-width:1px}
+.finale .confetti{z-index:0}.finale>div:last-child{position:relative;z-index:1}
+@media(max-width:580px){.cover:before,.finale:before{background-position:center,73% top}.cover:after,.finale:after{inset:7px}.cover,.finale{padding:25px}.pads button{min-height:62px}}
+@font-face{font-family:UnifrakturMaguntia;src:url("../unifraktur.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("../cormorant.ttf") format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:Bangers;src:url("../bangers.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Gloock;src:url("../gloock.ttf") format("truetype");font-weight:400;font-display:swap}
+body{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.125rem;font-weight:600}
+h1,h2{font-family:UnifrakturMaguntia,Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:0;overflow-wrap:anywhere}
+h1{font-size:clamp(1.9rem,7.9vw,6.8rem)}
+h1 em{display:inline-block;font-style:normal;font-weight:400;letter-spacing:0}
+.cover h1 em,.finale h2{color:#ffdfa0;text-shadow:0 2px #61416f,0 4px #21172e}
+.brand,.eyebrow,.track,.hud,.hint{font-weight:700}
+button,.gift,.pads kbd,.options-list label{font-family:Bangers,system-ui,sans-serif;font-weight:400;letter-spacing:.045em}
+.feedback{font-family:Bangers,system-ui,sans-serif;font-weight:400;letter-spacing:.045em}
+.pads kbd{font-family:ui-monospace,Consolas,monospace}
+.stage{border-bottom:0}
+.lane:after{top:calc(82% - 1px);height:2px;z-index:1;pointer-events:none;background:#fff5e1}
+.strike-zone{position:absolute;inset:calc(82% - 17px) 5% 0;cursor:pointer;touch-action:none;border:1px solid var(--color);border-bottom:0;border-radius:6px 6px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--color) 28%,transparent),color-mix(in srgb,var(--color) 12%,#181123))}
+.strike-zone:before,.strike-zone:after{content:"";position:absolute;width:8px;height:8px;top:12px;background:var(--color);transform:rotate(45deg);pointer-events:none}
+.strike-zone:before{left:5%}.strike-zone:after{right:5%}
+.strike-zone.active{background:color-mix(in srgb,var(--color) 60%,#181123)}
+.note{z-index:2}
+.pads{border:1px solid #735d99;border-top:0;border-radius:0 0 9px 9px;padding:0 4px 4px;gap:4px;background:#130e22}
+.pads button{min-height:73px;display:flex;align-items:center;justify-content:center;gap:clamp(3px,1.3vw,12px);color:var(--color);background:linear-gradient(150deg,color-mix(in srgb,var(--color) 28%,#211732),#1b142a 75%);border:1px solid var(--color);border-bottom-width:4px;box-shadow:inset 0 1px 0 #ffffff66;border-radius:0 0 7px 7px}
+.pads .pad-symbol{font-size:clamp(1.25rem,4vw,2rem);line-height:1}
+.pads kbd{margin:0;padding:.12em .38em;border:1px solid currentColor;border-radius:4px;font-size:.8rem;background:#130e2280}
+.pads button.active{background:var(--color);color:#150f24;border-bottom-width:1px}
+.pads button.active kbd{background:#ffffff55}
+.pads button:focus-visible{outline-offset:-5px}
+.menu-panel{border:1px solid #685586;border-radius:8px;background:radial-gradient(ellipse at 85% 0,#332450,#171022 65%);padding:clamp(18px,4vw,42px)}
+.menu-panel h2{font-size:clamp(2.35rem,7vw,5.5rem);margin:.22em 0}.menu-panel h3{margin:.5em 0}.menu-panel p{max-width:52ch}
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,2vw,16px);margin:1.1rem 0}
+.roster button{padding:0 0 .55rem;background:#1f1630;color:var(--paper);border:1px solid #716085;overflow:hidden;min-width:0}
+.roster button[aria-pressed=true]{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint)}
+.hide-key-labels kbd{display:none}
+.story{border-left:3px solid var(--mint);padding-left:16px}
+.options-list{display:grid;gap:.65rem;max-width:32rem;margin:1.2rem 0}
+.options-list label{display:flex;align-items:center;gap:.7rem;background:#261d38;padding:.65rem .85rem;border:1px solid #5f4d79;border-radius:5px;min-height:46px}
+.options-list input{accent-color:var(--mint);width:20px;height:20px}
+.wardrobe-layout{display:grid;grid-template-columns:minmax(160px,260px) minmax(0,1fr);gap:clamp(12px,3vw,30px);align-items:start;margin:1rem 0}
+.avatar-frame{background:radial-gradient(ellipse at 50% 35%,#453260,#201731 70%);border:1px solid #836b9e;border-radius:10px;text-align:center;padding:.5rem}
+.avatar-frame svg{display:block;width:100%;height:clamp(180px,30svh,280px)}
+.avatar-frame strong{display:block;color:#f5d998}
+.wardrobe-controls fieldset{margin:0 0 .75rem;padding:.55rem;border:1px solid #685586;border-radius:7px;min-width:0}
+.wardrobe-controls legend{color:var(--mint);padding:0 .35rem;font-weight:800}
+.costumes,.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
+.costumes button,.swatches button{background:#221831;color:var(--paper);border:1px solid #806993;font-size:.83rem;padding:.3rem;min-height:48px;min-width:0}
+.costumes button[aria-pressed=true],.swatches button[aria-pressed=true]{border-color:var(--mint);background:#42335b;box-shadow:inset 0 0 0 1px var(--mint)}
+.costume-art{display:block;border-radius:3px;margin-bottom:.25rem}
+.swatches button{display:flex;justify-content:center;align-items:center;gap:.3rem}
+.swatch-dot{width:14px;height:14px;flex:0 0 14px;border-radius:50%;border:1px solid #ffffffb0}
+.game-heading{display:flex;align-items:center;justify-content:space-between;min-height:28px}
+.run-character{width:32px;height:39px;margin-right:.25rem}
+.run-character svg{display:block;width:100%;height:100%}
+@media(max-width:660px){.wardrobe-layout{grid-template-columns:1fr}.avatar-frame svg{height:clamp(138px,24svh,210px)}.avatar-frame{padding:.25rem}.costumes button,.swatches button{font-size:.76rem}}
+@media(max-width:400px){.menu-panel h2{font-size:clamp(1.5rem,7.8vw,2rem)}.finale h2{font-size:clamp(1.85rem,8vw,3rem)}}
+/* Cabinet controls */
+.actions{gap:12px}
+.actions button,.actions .gift,.menu-panel>button{
+  display:inline-flex;align-items:center;gap:.7rem;min-height:52px;padding:.55rem .85rem;
+  border:1px solid #a18cbb;border-radius:10px 3px 10px 3px;
+  background:linear-gradient(165deg,#38294e 0%,#241a37 53%,#1c142b 54%);color:#fff2dd;
+  box-shadow:0 3px 0 #0b0714,inset 0 1px #ffffff33;text-align:left;line-height:1.2
+}
+.actions button:not(.secondary),.actions .gift{
+  border-color:#fff0bd;color:#26152a;background:linear-gradient(155deg,#fff0bb,#eebd6f 56%,#dda55e 57%);
+  box-shadow:0 3px 0 #754663,inset 0 1px #fff8da
+}
+.actions button::before,.actions .gift::before,.menu-panel>button::before{
+  content:"";width:30px;height:30px;flex:0 0 30px;border:1px solid currentColor;border-radius:7px 2px 7px 2px;
+  background:linear-gradient(135deg,transparent 43%,currentColor 44% 56%,transparent 57%) center/12px 12px no-repeat
+}
+#start::before,#menu-play::before{
+  background:conic-gradient(from 225deg at 80% 50%,currentColor 0deg 90deg,transparent 91deg) center/12px 13px no-repeat
+}
+#listen::before,#menu-listen::before{
+  background:linear-gradient(currentColor,currentColor) 29% 58%/2px 8px no-repeat,
+    linear-gradient(currentColor,currentColor) center/2px 14px no-repeat,
+    linear-gradient(currentColor,currentColor) 71% 58%/2px 8px no-repeat
+}
+#menu .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:650px}
+#menu-play{grid-column:1/-1}
+.toolbar button,.hud button{min-height:44px;border:1px solid #8b72ac;border-radius:999px;background:#211632;color:#f4e9fa}
+.toolbar button[aria-pressed="true"]{border-style:dashed;color:#d8bfdc}
+.actions button:active,.actions .gift:active,.menu-panel>button:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #0b071444}
+.pads button,.pads button.active{
+  min-height:80px;flex-direction:column;gap:4px;border:1px solid var(--color);border-bottom:4px solid #100918;
+  border-radius:5px 5px 10px 10px;background:linear-gradient(#36294a,#191126 55%);color:var(--color)
+}
+.pads .pad-symbol{
+  display:grid;place-items:center;width:37px;height:34px;border:1px solid currentColor;border-radius:50%;
+  background:#120b20;box-shadow:inset 0 2px 0 #ffffff22,0 2px 0 #07050d
+}
+.pads kbd{padding:0;border:0;background:none}
+.pads button.active .pad-symbol,.pads button:active .pad-symbol{transform:translateY(2px);background:var(--color);color:#1b1127}
+.pads button.active kbd{background:none}
+.roster button,.costumes button,.swatches button{border-radius:8px 2px 8px 2px;box-shadow:0 2px 0 #0c0816}
+.roster button[aria-pressed=true],.costumes button[aria-pressed=true],.swatches button[aria-pressed=true]{
+  border-color:#ffe49e;box-shadow:inset 0 -3px #ffe49e,0 2px 0 #0c0816;background-color:#433250
+}
+@media(max-width:425px){#menu .actions{gap:8px}.actions button,.actions .gift{gap:.45rem;padding-inline:.5rem;font-size:.86rem}.actions button::before,.actions .gift::before{width:25px;height:25px;flex-basis:25px}}
+/* Observatory console */
+button,.gift,.options-list label{min-height:44px}
+button:focus-visible,.gift:focus-visible,.options-list label:focus-within{outline:2px solid #fff4ca;outline-offset:2px}
+.actions button,.actions .gift,.menu-panel>button{
+  border-radius:4px;border-color:#806da5;background:#231a38;
+  box-shadow:inset 0 -3px #110b1b,inset 0 1px #b99afe40;color:#fff3df
+}
+.actions button:not(.secondary),.actions .gift{
+  background:#b4f5df;color:#172633;border-color:#d5ffed;box-shadow:inset 0 -4px #66aa99
+}
+.actions button::before,.actions .gift::before,.menu-panel>button::before{border-radius:50%}
+.actions button:active,.actions .gift:active,.menu-panel>button:active{transform:none;box-shadow:inset 0 2px #0b071444}
+.toolbar button,.hud button{border-radius:5px;background:#2f2250;border-color:#8e78b6}
+.toolbar button[aria-pressed="true"]{background:#1c152e}
+.roster button,.costumes button,.swatches button{border-radius:5px;border-color:#76668f;background-color:#241935}
+.roster button[aria-pressed=true],.costumes button[aria-pressed=true],.swatches button[aria-pressed=true]{
+  border-color:#adf6db;box-shadow:inset 0 -3px #adf6db;background-color:#353255
+}
+.options-list label{cursor:pointer;border-radius:5px;border-color:#76668f;background:#251b3b}
+.options-list label:has(input:checked){border-left:4px solid #adf6db}
+.options-list input{width:23px;height:23px;flex:0 0 23px}
+.stage{height:clamp(158px,44svh,450px);border-radius:10px 10px 0 0}
+.lane{border-right:2px solid #59466b}
+.lane:after{top:calc(78% - 2px);height:4px;background:#fff8e4;box-shadow:0 0 8px #ffebc88a}
+.strike-zone{
+  inset:0;border:0;border-radius:0;
+  background:linear-gradient(transparent 78%,color-mix(in srgb,var(--color) 25%,#181123) 78%);
+}
+.strike-zone:before,.strike-zone:after{top:calc(78% + 10px);width:6px;height:6px}
+.strike-zone.active{background:linear-gradient(transparent 70%,color-mix(in srgb,var(--color) 56%,#181123) 78%)}
+.pads{gap:0;padding:0;background:#171025}
+.pads button,.pads button.active{
+  border:0;border-right:2px solid #241931;border-bottom:5px solid color-mix(in srgb,var(--color) 48%,#171025);
+  border-radius:0;min-height:82px;background:linear-gradient(180deg,color-mix(in srgb,var(--color) 29%,#1e1532),#1d152b);
+  flex-direction:row;gap:clamp(3px,1vw,10px);color:#fff4e4
+}
+.pads button:last-child{border-right:0}
+.pads .pad-symbol{width:30px;height:30px;border-radius:4px;border-color:var(--color);color:var(--color)}
+.pads kbd{display:grid;place-items:center;min-width:1.15em;font-size:clamp(1.15rem,4vw,1.65rem);font-weight:950}
+.pads.hide-key-labels kbd{display:none}
+.pads button.active{background:var(--color);color:#171025}
+.pads button.active .pad-symbol{background:#171025;color:var(--color)}
+.wardrobe-views{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:start}
+.wardrobe-views figure{margin:0;min-width:0}
+.wardrobe-views figcaption{font-size:.68rem;color:var(--dim)}
+.avatar-frame svg{height:auto;aspect-ratio:1/2}
+.wardrobe-choices{color:#adf6db;min-height:2.4em;margin-top:.25em;font-size:.72rem;font-weight:700}
+@media(max-width:660px){.wardrobe-views{max-width:280px;margin:auto}.wardrobe-layout{gap:10px}.avatar-frame{padding:.5rem}}
+@media(max-height:500px) and (orientation:landscape){.stage{height:clamp(105px,32svh,150px)}.pads button,.pads button.active{min-height:58px}}
+.eyebrow,.track{font-size:.9rem}
+.hud,.hint{font-size:1rem}
+.cover small,.finale small,.wardrobe-choices{font-size:.95rem}
+.actions button,.actions .gift,.menu-panel>button{font-size:1.2rem}
+.toolbar button,.hud button,.costumes button,.swatches button{font-size:1rem}
+.pads kbd{font-weight:750;font-size:clamp(1.25rem,4vw,1.7rem)}
+.wardrobe-views figcaption{font-size:.9rem}
+.actions button,.actions .gift{min-width:0;overflow-wrap:break-word}
+#menu .actions>*{min-height:54px}
+.help-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.help-block{padding:1rem;border:1px solid #685586;border-radius:6px;background:#211831}
+.help-block h3{margin:0 0 .5rem;font-size:1.55rem;color:#ffdfa0}
+.help-block ol{margin:.5rem 0 0;padding-left:1.4rem}
+.help-block li+li{margin-top:.45rem}
+.help-block details{border-top:1px solid #685586;padding:.5rem 0}
+.help-block details p{margin:.35rem 0 0}
+.help-block summary{cursor:pointer;font-weight:700;min-height:44px;align-content:center}
+.help-block kbd{font-family:Bangers,system-ui,sans-serif;color:#adf6db;font-weight:400}
+@media(max-width:620px){.help-content{grid-template-columns:1fr}}
+@media(max-width:425px){
+  .actions button,.actions .gift{font-size:.95rem}
+  #menu .actions button::before{width:20px;height:20px;flex-basis:20px}
+  .swatches button{font-size:.83rem}
+}
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:.65rem}
+.site-identity{display:flex;align-items:center;gap:.7rem;min-width:0}
+.site-name{padding-left:.7rem;border-left:1px solid #6d5697;color:var(--dim);font-weight:700;font-size:.9rem;line-height:1.15}
+.site-footer{display:flex;align-items:center;justify-content:space-between;gap:.45rem .9rem;flex-wrap:wrap;padding:.55rem 0;border-top:1px solid #35264c;text-align:left}
+.site-footer nav{display:flex;gap:.4rem;flex-wrap:wrap}
+.site-footer button{padding:.35rem .65rem;font-size:.78rem;color:#fff3df;background:#231a38;border:1px solid #806da5}
+@media(max-width:380px){.site-identity{gap:.4rem}.site-name{padding-left:.4rem;font-size:.72rem}.site-header .brand{gap:.35rem}.site-header .brand:before{width:24px;height:24px}.site-header .toolbar button{padding-inline:.45rem}}
+:root{--panel-edge:#685586;--control-edge:#8d76af;--panel-gutter:clamp(16px,4vw,44px)}
+.cover,.finale,.menu-panel{border:1px solid var(--panel-edge);border-radius:10px;padding:var(--panel-gutter)}
+.cover,.finale{min-height:min(680px,75svh)}
+.site-header,.site-footer{padding-inline:clamp(2px,1.5vw,12px);border-color:var(--panel-edge)}
+.site-header .toolbar,.site-footer nav{gap:6px}
+.site-header .toolbar button,.site-footer button,.hud button{
+  border:1px solid var(--control-edge);border-radius:4px;background:#231a38;
+  box-shadow:inset 0 -2px #110b1b;color:#fff3df;font-size:.82rem
+}
+.cover .actions,.finale .actions,#menu .actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:32rem
+}
+.cover .actions #start,.finale .actions #gift,#menu .actions #menu-play{grid-column:1/-1}
+.finale .actions #replay{grid-column:1/-1}
+.actions button,.actions .gift,.menu-panel>button{min-height:52px}
+.actions button::before,.actions .gift::before,.menu-panel>button::before{
+  width:24px;height:24px;flex-basis:24px
+}
+.actions button:not(.secondary),.actions .gift{font-weight:800}
+.actions button:active,.actions .gift:active,.site-header button:active,.site-footer button:active{
+  box-shadow:inset 0 2px #0b071455
+}
+@media(max-width:425px){
+  .cover .actions,.finale .actions,#menu .actions{gap:7px}
+  .actions button,.actions .gift{font-size:.9rem}
+  .actions button::before,.actions .gift::before{width:20px;height:20px;flex-basis:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+  main>section:not(.game):not([hidden]){animation:screen-enter .18s ease-out}
+  @keyframes screen-enter{from{opacity:.72}to{opacity:1}}
+}
+/* A single transparent sheet keeps the artwork available offline. */
+.actions [data-icon]::before,#menu .actions [data-icon]::before,
+:is(#start,#menu-play,#listen,#menu-listen)[data-icon]::before,.site-header [data-icon]::before,.site-footer [data-icon]::before,
+.feedback[data-reaction]::before,.scene-sticker{
+  content:"";display:inline-block;width:var(--art-size,30px);height:var(--art-size,30px);
+  flex:0 0 var(--art-size,30px);border:0;border-radius:0;
+  background:url("../interface-art.png") var(--art-x,0%) var(--art-y,0%)/400% 400% no-repeat
+}
+[data-icon="listen"],[data-icon="help"],[data-reaction="music"]{--art-x:33.3333%}
+[data-icon="wardrobe"],[data-icon="gift"],[data-reaction="star"],[data-reaction="cat"]{--art-x:66.6667%}
+[data-icon="settings"],[data-icon="moon"],[data-reaction="saturn"],[data-reaction="love"]{--art-x:100%}
+[data-icon="home"],[data-icon="help"],[data-icon="gift"],[data-icon="moon"]{--art-y:33.3333%}
+[data-reaction="skull"],[data-reaction="music"],[data-reaction="star"],[data-reaction="saturn"]{--art-y:66.6667%}
+[data-reaction="sleep"],[data-reaction="ghost"],[data-reaction="cat"],[data-reaction="love"]{--art-y:100%}
+[data-reaction="ghost"]{--art-x:33.3333%}
+.site-header [data-icon],.site-footer [data-icon]{display:inline-flex;align-items:center;gap:.3rem;--art-size:23px}
+.feedback[data-reaction]{display:flex;align-items:center;justify-content:center;gap:.3em;--art-size:clamp(32px,9vw,50px)}
+.feedback:empty::before{display:none}
+.scene-sticker{vertical-align:middle;--art-size:42px}
+.finale .scene-sticker{--art-size:52px;margin-left:.3rem}
+.menu-character{display:flex;align-items:center;gap:.4rem;margin:.4rem 0}
+.menu-character .scene-sticker{--art-size:33px}
+@media(max-width:425px){.actions [data-icon]{--art-size:25px}.site-header [data-icon]{--art-size:19px}}
+/* Artwork carries the face; real text and icons stay above it. */
+.actions button,.actions .gift,.menu-panel>button,.site-header .toolbar button,.site-footer button,.hud button,
+.pads button,.pads button.active{
+  --button-row:33.3333%;
+  min-width:0;
+  border:0;
+  border-radius:7px;
+  background:transparent url("../button-faces.png") var(--button-state,0%) var(--button-row)/200% 400% no-repeat;
+  box-shadow:none;
+  color:#fff6e4;
+  text-shadow:0 1px 3px #10091c,0 1px 1px #10091c;
+}
+.actions button,.actions .gift,.menu-panel>button{
+  justify-content:center;
+  text-align:center;
+  min-height:58px;
+  padding:8px 13%;
+  gap:.4rem;
+}
+.actions button:not(.secondary),.actions .gift{
+  background-color:transparent;
+  background-image:url("../button-faces.png");
+  background-position:var(--button-state,0%) var(--button-row);
+  background-size:200% 400%;
+  box-shadow:none;
+  font-weight:800;
+}
+.actions button:not(.secondary){
+  --button-row:0%;
+  color:#131a29;
+  text-shadow:0 1px 2px #cffff4;
+}
+.actions button:not(.secondary):active{color:#fff6e4;text-shadow:0 1px 3px #10231e}
+.actions .gift,#menu-gift,#cover-gift{
+  --button-row:66.6667%;
+  color:#fff6e4;
+  text-shadow:0 1px 3px #10091c,0 1px 1px #10091c;
+}
+.site-header .toolbar button,.site-footer button,.hud button{padding-inline:.85rem}
+.pads{padding-top:3px;gap:0}
+.pads button,.pads button.active{
+  --button-row:100%;
+  min-height:76px;
+  color:var(--color);
+  padding-inline:.25rem;
+}
+.pads .pad-symbol{background:#140c22;color:var(--color)}
+.pads kbd{color:#fff5dc;text-shadow:0 1px 2px #10091c}
+.actions button:active,.actions .gift:active,.menu-panel>button:active,.site-header button:active,
+.site-footer button:active,.hud button:active,.pads button:active,.pads button.active{
+  --button-state:100%;
+  box-shadow:none;
+}
+@media(max-width:425px){
+  .actions button,.actions .gift{padding-inline:10%;font-size:.87rem}
+  .actions [data-icon]{--art-size:21px}
+  .site-header .toolbar button{padding-inline:.6rem}
+  .pads button,.pads button.active{gap:3px}
+  .pads .pad-symbol{width:26px;height:27px}
+}
+@media(max-height:500px) and (orientation:landscape){.pads button,.pads button.active{min-height:55px}}
+/* Keep the same label face on native buttons, keycaps, and button-style links. */
+button,.gift,.pads kbd,.options-list label{
+  font-family:Bangers,system-ui,sans-serif;font-weight:400;letter-spacing:.045em
+}
+.actions button:not(.secondary),.actions .gift{font-weight:400}
+.site-header .toolbar button,.site-footer button,.hud button{font-size:.98rem}
+.actions button,.actions .gift,.menu-panel>button{font-size:clamp(1rem,2.4vw,1.25rem)}
+.pads kbd{font-size:clamp(1.35rem,4.3vw,1.85rem)}
+.menu-panel h3,.menu-character,.menu-panel legend,.help-block summary,.avatar-frame strong{
+  font-family:Gloock,Georgia,serif;font-weight:400
+}
+.menu-character,.menu-panel legend,.help-block summary{line-height:1.35}
+@media(max-width:380px){.site-header .toolbar button,.site-footer button{font-size:.88rem}}
+.site-header{
+  min-height:66px;margin-bottom:12px;padding:7px clamp(8px,2vw,16px);
+  border:1px solid #685586;border-radius:9px;
+  background:linear-gradient(115deg,#2e2145,#171123 70%);
+}
+.site-identity{flex:1}
+.site-crest{
+  flex:0 0 clamp(30px,7vw,46px);aspect-ratio:1;
+  border:1px solid #8b719d;border-radius:8px;
+  background:#201831 url("../interface-art.png") 0% 33.3333%/400% 400% no-repeat
+}
+.site-wordmark{min-width:0}
+.site-header .brand{display:block;font-size:.65rem;letter-spacing:.13em}
+.site-header .brand::before{content:none}
+.site-header .site-name{
+  display:block;padding:0;border:0;color:#ffdfa0;
+  font:400 clamp(1rem,2.1vw,1.65rem)/1.04 UnifrakturMaguntia,Georgia,serif
+}
+.site-header .toolbar{flex-shrink:0}
+.menu-panel>h2{
+  position:relative;margin:0 0 clamp(.85rem,2.6vw,1.4rem);padding-bottom:.55rem;
+  color:#ffdfa0;font-size:clamp(2.1rem,6vw,4.4rem);
+  border-bottom:1px solid #685586
+}
+.menu-panel>h2::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:clamp(36px,11vw,86px);
+  height:3px;border-radius:2px;background:#adf6db
+}
+.cover h1,.finale h2{text-shadow:0 2px 6px #130a21}
+.finale .eyebrow{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:.07em}
+.game-heading{margin-bottom:3px;border-bottom:1px solid #685586}
+@media(max-width:380px){
+  .site-header{gap:.3rem;padding-inline:6px}
+  .site-header .toolbar{gap:3px}
+  .site-header .toolbar button{padding-inline:.5rem}
+  .site-identity{gap:.35rem}
+  .menu-panel>h2{font-size:clamp(1.85rem,8.7vw,2.15rem)}
+}
+.creator-preview{position:sticky;top:8px;z-index:4;padding:.7rem;background:radial-gradient(ellipse at 50% 40%,#453260,#201731 74%)}
+.creator-preview h3{margin:0 0 .4rem;font-size:1.1rem}
+.created-avatar{display:block;position:relative;aspect-ratio:140/250;width:100%;isolation:isolate}
+.created-avatar .head-layer{position:absolute;inset:7% auto auto 15%;width:70%;height:auto;aspect-ratio:140/122;z-index:1;display:block}
+.outfit-layer,.costume-art{background:#0000 url("../creator-outfits.png") var(--tile)/200% 200% no-repeat}
+.outfit-layer{position:absolute;inset:39% 21% 2%}
+.creator-preview .created-avatar{width:min(100%,155px);margin:0 auto}
+.costume-art{width:min(100%,46px);aspect-ratio:136/248;margin-inline:auto;background-color:#171025}
+.creator-name{display:grid;gap:.35rem;margin-bottom:.8rem;color:var(--mint);font-weight:700}
+.creator-name input{width:100%;min-height:44px;border:1px solid #685586;border-radius:5px;background:#1b142c;color:var(--paper);font:inherit;padding:.35rem .6rem}
+.run-character{width:34px;height:auto;aspect-ratio:140/250}
+.run-character .created-avatar{width:100%}
+@media(max-width:660px){
+  .creator-preview .created-avatar{width:104px}
+  .costume-art{width:min(100%,42px)}
+}
+@media(max-height:520px){.creator-preview{position:static}}
+#redeem-form{max-width:32rem}
+#redeem-code{font-family:Bangers,system-ui,sans-serif;font-size:1.35rem;letter-spacing:.13em}
+#redeem-status{margin:.65rem 0;color:#ffdfa0;font-weight:700}
+#redeem-status:empty{display:none}
+/* Reserve space for the phone's home indicator beside the rhythm controls. */
+main{padding-left:max(clamp(12px,3vw,36px),env(safe-area-inset-left));padding-right:max(clamp(12px,3vw,36px),env(safe-area-inset-right));padding-bottom:max(clamp(12px,3vw,36px),env(safe-area-inset-bottom))}
+@media(max-height:610px) and (orientation:portrait){
+  .game .stage{height:clamp(145px,40svh,244px)}
+}
+@media(max-height:500px) and (orientation:landscape){
+  main:has(.game:not([hidden])){padding-top:max(8px,env(safe-area-inset-top))}
+  main:has(.game:not([hidden])) .site-header{min-height:50px;margin-bottom:5px;padding-block:2px}
+  .game .game-heading{min-height:24px}
+  .game .run-character{width:25px}
+  .game .hud{margin-bottom:4px}
+  .game .progress{margin-bottom:6px}
+  .game .stage{height:clamp(86px,29svh,130px)}
+}
+@font-face{font-family:"Instrument Serif";src:url("../instrumentserif.ttf") format("truetype");font-display:swap}
+@font-face{font-family:Lexend;src:url("../lexend.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:Oxanium;src:url("../oxanium.ttf") format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Space Mono";src:url("../spacemono.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Black Han Sans";src:url("../blackhansans.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Black Ops One";src:url("../blackopsone.ttf") format("truetype");font-display:swap}
+:root{--title-font:UnifrakturMaguntia;--subtitle-font:Gloock;--button-font:Bangers}
+h1,h2,.site-header .site-name{font-family:var(--title-font),Georgia,serif}
+.menu-panel h3,.menu-character,.menu-panel legend,.help-block summary,.avatar-frame strong,.finale .eyebrow{
+  font-family:var(--subtitle-font),Georgia,serif
+}
+button,.gift,.pads kbd,.options-list label,.font-field select{
+  font-family:var(--button-font),system-ui,sans-serif
+}
+.font-field{display:grid;gap:.25rem;margin:.75rem 0;max-width:28rem;color:var(--mint)}
+.font-field select{min-width:0;min-height:44px;border:1px solid #806da5;border-radius:5px;background:#211831;color:var(--paper);font-size:1rem;padding:.4rem .65rem}
+.font-preview{margin:1rem 0;padding:.9rem;border:1px solid #806da5;border-radius:8px;background:#211831}
+.font-preview h3{font-family:var(--title-font),Georgia,serif;margin:0;color:#ffdfa0;font-size:clamp(1.6rem,6vw,2.5rem);overflow-wrap:anywhere}
+.font-preview p{font-family:var(--subtitle-font),Georgia,serif;margin:.35rem 0 .7rem}
+.font-sample{display:inline-block;padding:.45rem .75rem;border:1px solid #806da5;border-radius:5px;color:var(--paper);background:#33264c;font-family:var(--button-font),system-ui,sans-serif}
+#start,#menu-play,#redeem-submit{filter:drop-shadow(0 0 6px #8ae4c577)}
+#start:focus-visible,#menu-play:focus-visible,#redeem-submit:focus-visible{outline-color:#b4f5df}
+.pads button.active{box-shadow:inset 0 0 0 2px var(--color)}
+:is(#menu-hard,#cover-hard)[data-unlocked=true]{filter:drop-shadow(0 0 5px #cfadff88)}
+.scanner{position:relative;display:grid;place-items:center;width:88px;height:48px;margin:.35rem 0 .8rem;border:1px solid #8d76af;border-radius:50%;overflow:hidden;background:#211831;color:#c9b2ff}
+.scanner::before{content:"";width:23px;height:23px;border-radius:50%;border:1px solid currentColor;background:radial-gradient(circle,#0e0b1a 31%,currentColor 34% 49%,#342752 52%);box-shadow:0 0 14px currentColor}
+.scanner::after{content:"";position:absolute;inset:0;margin:auto;width:100%;height:1px;background:currentColor;opacity:.4}
+.scanner[data-state="checking"]::after{animation:scan-eye .55s ease-in-out infinite alternate}
+.scanner[data-state="accepted"]{color:#aef6d5}
+.scanner[data-state="rejected"]{color:#ffb2ba}
+@keyframes scan-eye{from{transform:translateY(-17px);opacity:.45}to{transform:translateY(17px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.scanner[data-state="checking"]::after{animation:none}}
+#menu .menu-utilities,.cover .menu-utilities{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.65rem}
+.track-actions :is(#cover-hard,#menu-hard)[data-unlocked=false]{opacity:.83}
+.menu-utilities button{min-height:46px}
+.menu-utilities [data-icon]{--art-size:20px}
+.menu-utilities button{padding-inline:.45rem}
+.cover>div{position:relative;z-index:1}
+.cover::before{transform-origin:70% 44%}
+@media(prefers-reduced-motion:no-preference){
+  .cover:not([hidden])::before,.finale:not([hidden])::before{animation:observatory-drift 17s ease-in-out infinite alternate}
+  .cover:not([hidden]) .scene-sticker,.finale:not([hidden]) .scene-sticker{animation:sticker-float 3.2s ease-in-out infinite alternate}
+  .menu-panel:not([hidden])>h2{animation:title-settle .22s ease-out both}
+  @keyframes observatory-drift{from{transform:scale(1)}to{transform:scale(1.045) translateX(-.5%)}}
+  @keyframes sticker-float{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+  @keyframes title-settle{from{transform:translateY(5px);opacity:.65}to{transform:none;opacity:1}}
+}
+@media(max-width:425px){
+  #menu .menu-utilities,.cover .menu-utilities{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.song-field{display:grid;gap:.25rem;margin:.8rem 0 .35rem;max-width:32rem;color:var(--mint);font-weight:700}
+.song-field select{min-width:0;min-height:48px;border:1px solid var(--song-color,#806da5);border-radius:5px;background:#211831;color:var(--paper);font-size:1.2rem;font-family:var(--button-font),system-ui,sans-serif;padding:.4rem .65rem}
+#song-details,#song-record,#menu-access{margin:.3rem 0;color:#f2e6f1;font-size:1rem}
+#song-record:empty{display:none}
+#arcade-section{color:var(--song-color,#aef6d5);margin:0 .25rem;font-size:.88rem}
+#game .progress{accent-color:var(--song-color,#aef6d5)}
+#menu .track-actions #menu-next{grid-column:1/-1}
+
+/* The artwork has its own panel, away from the title and controls. */
+#cover{min-height:0;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(16px,3vw,34px);align-items:center;background:#1a1429}
+#cover::before{content:none}
+#cover .cover-art{border:1px solid #685586;border-radius:8px;overflow:hidden}
+.cover-art img{display:block;width:100%;aspect-ratio:1.48;object-fit:cover;object-position:right}
+.cover-content{min-width:0;padding-block:6px}
+#cover h1{font-size:clamp(2.9rem,5.6vw,5.7rem);line-height:1.02;margin-top:0}
+#cover .actions{margin-top:.75rem}
+#cover .menu-utilities{grid-template-columns:repeat(2,minmax(0,1fr))}
+#options #settings-fonts::before,#options #options-back::before{display:none}
+#cover-arcade{grid-column:1/-1}
+.advanced-options{margin:1rem 0;border-top:1px solid var(--panel-edge);padding-top:.65rem}
+.advanced-options summary{min-height:44px;display:list-item;align-content:center;cursor:pointer}
+#offline-status{margin-bottom:0}
+.game[data-listening] .hud{justify-content:flex-end}
+.game[data-listening] .lanes,.game[data-listening] .pads{display:none}
+.menu-snow{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;opacity:.65}
+.menu-snow::before,.menu-snow::after{content:"";position:absolute;inset:-160px -30px 0;
+  background-image:radial-gradient(2px 2px at 16px 23px,#eff5ff 87%,transparent),radial-gradient(1px 1px at 115px 72px,#e5daff 90%,transparent),radial-gradient(1.5px 1.5px at 68px 130px,#d5e8ff 85%,transparent);
+  background-size:173px 160px;animation:menu-flurries 21s linear infinite}
+.menu-snow::after{inset:-160px -82px 0;opacity:.54;animation-duration:34s;animation-delay:-13s;animation-direction:normal}
+@keyframes menu-flurries{to{transform:translate(26px,160px)}}
+@media(max-width:790px) and (orientation:portrait),(max-width:600px){
+  #cover{grid-template-columns:minmax(0,1fr);gap:14px}
+  #cover h1 br{display:none}
+  #cover h1 em{margin-inline-start:.23em}
+  #cover h1{font-size:clamp(2rem,8vw,3.6rem)}
+}
+@media(prefers-reduced-motion:reduce){.menu-snow{display:none}}
+
+.birthday-accessories{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem}
+.birthday-accessories a{color:#aef6d5;text-decoration-thickness:2px;text-underline-offset:.2em;padding:.65rem 0}
+#birthday-install-status{margin:.35rem 0 0;font-size:.95rem}
+.birthday-accessories details{flex-basis:100%}
+.birthday-accessories summary{min-height:44px;align-content:center;cursor:pointer;display:list-item}
+</style>
+</head>
+<body>
+<div id="menu-snow" class="menu-snow" aria-hidden="true" hidden></div>
+<audio id="birthday-recording" src="../birthday-recording.mp3" preload="none" playsinline></audio>
+<main>
+<header class="site-header"><div class="site-identity"><span class="site-crest" aria-hidden="true"></span><div class="site-wordmark"><span class="brand">BearBeats</span><span class="site-name">Midnight Observatory</span></div></div><div class="toolbar" aria-label="Game controls"><button id="mute" class="secondary" data-icon="listen" aria-pressed="false">Sound on</button></div></header>
+<section class="cover" id="cover" aria-labelledby="title">
+<div class="cover-art"><img src="../observatory.jpg" alt="A headphone-wearing skull and a cat beside the observatory telescope" fetchpriority="high"></div>
+<div class="cover-content"><h1 id="title" tabindex="-1">Emerson's<br><em>Sweet 16</em></h1>
+<p id="birthday-access">Enter your birthday code to unlock “Happy Birthday.”</p>
+<div class="actions track-actions"><button id="start" data-icon="play">Play Happy Birthday</button><button id="listen" class="secondary" data-icon="listen">Listen only</button><button id="cover-hard" class="secondary" data-icon="moon">Hard Mode</button></div>
+<div class="actions menu-utilities"><button id="cover-gift" class="secondary" data-icon="gift">Redeem a code</button><button id="cover-create" class="secondary" data-icon="wardrobe">Create a character</button><button id="cover-help" class="secondary" data-icon="help">How to play</button><button id="cover-options" class="secondary" data-icon="settings">Settings</button></div><div class="birthday-accessories">
+<a href="Emerson-Sweet-16-Birthday-Edition.zip" download>Download offline ZIP</a>
+<button id="birthday-install" class="secondary" hidden>Install Birthday Edition</button>
+<details><summary>Install on your device</summary>
+<p>Use the install button or your browser’s Install App option. On iPhone or iPad, open this page in Safari and choose Share, then Add to Home Screen.</p></details>
+</div>
+<p id="birthday-install-status" role="status">Saving the birthday song and artwork for offline play…</p>
+</div>
+</section>
+<section class="game" id="game" aria-labelledby="track-name" hidden>
+<div class="game-heading"><div><p class="track" id="track-name">Now playing · Happy Birthday</p></div><div class="run-character" id="run-character" aria-hidden="true" hidden></div></div>
+<div class="hud"><span id="score-display">Score <b id="score">0</b> · Streak <b id="streak">0</b></span><button class="secondary" id="skip">See surprise</button></div>
+<progress class="progress" id="progress" aria-label="Song progress" value="0" max="1"></progress>
+<div class="stage" id="stage"><div class="lanes" id="lanes" aria-hidden="true"></div><div id="feedback" class="feedback" aria-hidden="true"></div></div>
+<div class="pads" id="pads"></div><p id="hint" class="hint">When a note reaches the white line, tap anywhere in its lane or press the key below it.</p>
+</section>
+<section class="finale" id="finale" aria-labelledby="final-title" hidden>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<div><div class="eyebrow">The final chapter <span class="scene-sticker" data-reaction="love" aria-hidden="true"></span></div><h2 id="final-title" tabindex="-1">Happy 16th,<br>Emerson!</h2><p>Here's to new stories, late-night sketches, and more stars than you can count.</p>
+<p id="results"></p><div class="actions"><button id="replay" class="secondary" data-icon="home">Back to Birthday Menu</button></div></div>
+</section>
+<section class="menu-panel" id="fonts" aria-labelledby="fonts-title" hidden>
+<h2 id="fonts-title" tabindex="-1">Fonts</h2>
+<label class="font-field">Titles<select id="font-title"></select></label>
+<label class="font-field">Subtitles<select id="font-subtitle"></select></label>
+<label class="font-field">Buttons and rhythm keys<select id="font-button"></select></label>
+<div class="font-preview"><h3>Midnight Observatory</h3><p>Emerson’s Sweet 16</p><span class="font-sample">A S D F</span></div>
+<div class="actions"><button id="fonts-reset" class="secondary">Reset fonts</button><button id="fonts-back" class="secondary" data-icon="home">Done</button></div>
+</section>
+<section class="menu-panel" id="redeem" aria-labelledby="redeem-title" hidden>
+<h2 id="redeem-title" tabindex="-1">Redeem a Code</h2>
+<p id="redeem-intro">Enter a birthday code to unlock a game mode.</p>
+<div class="scanner" id="code-eye" aria-hidden="true"></div>
+<form id="redeem-form">
+<label class="creator-name" for="redeem-code">Birthday code<input id="redeem-code" type="password" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-describedby="redeem-format redeem-status"></label>
+<p id="redeem-format">Capital or lowercase letters work. Dashes are optional.</p>
+<p id="redeem-status" role="status"></p>
+<div class="actions"><button id="redeem-submit" type="submit" data-icon="gift">Unlock</button><button id="redeem-back" type="button" class="secondary" data-icon="home">Back</button></div>
+</form>
+</section>
+<section class="menu-panel" id="help" aria-labelledby="help-title" hidden>
+<h2 id="help-title" tabindex="-1">How to Play</h2>
+<div class="help-content">
+<div class="help-block"><h3>Hit the notes</h3><ol>
+<li>Watch each note fall toward the bright white line.</li>
+<li>At the line, press <kbd>A</kbd>, <kbd>S</kbd>, <kbd>D</kbd>, or <kbd>F</kbd> from left to right. On touchscreens, tap anywhere in the matching lane or tap its pad.</li>
+<li>Keep hitting notes to build your streak. A missed note resets it.</li>
+</ol></div>
+<div class="help-block"><h3>FAQ</h3>
+<details><summary>What do the birthday codes unlock?</summary><p>The first code unlocks the standard song. The bonus code unlocks both modes. Hard Mode has more notes, faster scrolling, and tighter timing. Unlocks save in this browser.</p></details>
+<details><summary>How do I make a character?</summary><p>Choose Create a character on the title screen. Pick your outfit, hairstyle, and colors. Your character saves on this device and appears during play.</p></details>
+<details><summary>What if the audio cuts out?</summary><p>Check Sound in the top bar. If audio is unavailable during a run, you can still play by following the white line.</p></details>
+<details><summary>Can I play offline?</summary><p>Yes. The song and artwork come with this file. Open it in a browser to play.</p></details>
+</div></div>
+<div class="actions"><button id="help-back" class="secondary">Back</button></div>
+</section>
+<section class="menu-panel" id="wardrobe" aria-labelledby="wardrobe-title" hidden>
+<h2 id="wardrobe-title" tabindex="-1">Create a Character</h2>
+<div class="wardrobe-layout">
+<div class="avatar-frame creator-preview"><h3 id="wardrobe-character"></h3>
+<div id="avatar-preview" role="img"></div>
+<div id="wardrobe-choices" class="wardrobe-choices" aria-live="polite"></div></div>
+<div class="wardrobe-controls">
+<label class="creator-name">Character name<input id="creator-name" maxlength="24" autocomplete="off" placeholder="Your character"></label>
+<fieldset><legend>Costume</legend><div class="costumes" id="costumes"></div></fieldset>
+<fieldset><legend>Hairstyle</legend><div class="swatches" id="hair-styles"></div></fieldset>
+<fieldset><legend>Skin tone</legend><div class="swatches" id="skin-swatches"></div></fieldset>
+<fieldset><legend>Hair color</legend><div class="swatches" id="hair-swatches"></div></fieldset>
+<fieldset><legend>Eye color</legend><div class="swatches" id="eye-swatches"></div></fieldset>
+</div></div>
+<div class="actions"><button id="wardrobe-back" data-icon="home">Done</button></div>
+</section>
+<section class="menu-panel" id="options" aria-labelledby="options-title" hidden>
+<h2 id="options-title" tabindex="-1">Settings</h2>
+<div class="options-list">
+<label><input type="checkbox" id="option-sound" checked> Game audio</label>
+<label><input type="checkbox" id="option-snow" checked> Menu snow</label>
+</div>
+<details id="advanced-options" class="advanced-options"><summary>Advanced options</summary>
+<div class="options-list">
+<label><input type="checkbox" id="option-portrait" checked> Character artwork during play</label>
+<label><input type="checkbox" id="option-confetti" checked> Finale confetti</label>
+<label><input type="checkbox" id="option-keys" checked> Keyboard labels on pads</label>
+<label><input type="checkbox" id="option-feedback" checked> Hit judgments</label>
+</div>
+</details>
+<div class="actions"><button id="settings-fonts" class="secondary">Fonts</button><button id="options-back" class="secondary">Back</button></div>
+</section>
+<footer class="site-footer"><span>Made by Bearicide Productions</span><nav id="footer-nav" aria-label="Footer navigation"><button id="footer-fonts" class="secondary">Fonts</button><button id="footer-help" class="secondary" data-icon="help">Help &amp; FAQ</button></nav></footer>
+</main>
+<script src="../wardrobe.js"></script>
+<script src="game.js"></script>
+<script src="install.js"></script>
+</body>
+</html>

@@ -1,11 +1,12 @@
 # Emerson’s Midnight Observatory
 
-- [Play Birthday Edition](https://bearicide.github.io/emerson-midnight-observatory/?mode=birthday) opens the birthday title screen, including on devices that have played before.
+- [Open or install Birthday Edition](https://bearicide.github.io/emerson-midnight-observatory/birthday/) opens the birthday-only app and prepares it for offline play.
+- [Download the Birthday Edition ZIP](https://bearicide.github.io/emerson-midnight-observatory/birthday/Emerson-Sweet-16-Birthday-Edition.zip) gets the complete standalone game.
 - [Play Arcade](https://bearicide.github.io/emerson-midnight-observatory/?mode=arcade) opens the five-song Arcade menu.
 
 ## Birthday Edition ZIP
 
-Extract the whole ZIP and open `Emerson-Sweet-16-Birthday-Edition.html` in a browser. The file contains the birthday recording, charts, fonts, artwork, and character creator. No installation or first online load is required for the downloaded HTML. On phones that show only a file preview, use the hosted Birthday Edition link. On iPhone or iPad, the easiest route is the hosted link in Safari.
+Extract the whole ZIP and open `Emerson-Sweet-16-Birthday-Edition.html` in a browser. The file contains the birthday recording, charts, fonts, artwork, and character creator. No installation or first online load is required for the downloaded HTML. On phones that show only a file preview, use the Birthday Edition app link above. On iPhone or iPad, the easiest route is the hosted link in Safari.
 
 The first birthday code unlocks the recording and **Listen Only**. The bonus code also unlocks the Birthday Hard arrangement. Either case works and dashes are optional. **See surprise** takes you directly to the finale during the birthday song. Game unlocks are saved by the browser where storage is available. The standalone file saves separately from the hosted game.
 
