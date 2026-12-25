@@ -1,0 +1,23 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');let h=fs.readFileSync('index.html','utf8'),src=h.match(/<script>([\s\S]*?)<\/script>/)[1];
+const els=new Map();const node=()=>({style:{},innerHTML:'',textContent:'',classList:{toggle(){}},dataset:{},addEventListener(){},appendChild(){}});for(const k of ['app','help','pause','name','klass','snow','sparkCount','sparkRate','forgeUpgrade'])els.set(k,node());let stash={};
+const context=vm.createContext({document:{getElementById:k=>els.get(k),createElement:node,documentElement:node(),addEventListener(){}},localStorage:{getItem(k){return stash[k]||null},setItem(k,v){stash[k]=v}},window:{addEventListener(){},removeEventListener(){},scrollTo(){}},navigator:{},location:{protocol:'https:'},Audio:class{constructor(){this.paused=true}play(){this.paused=false;return Promise.resolve()}pause(){this.paused=true}},HTMLInputElement:class{},confirm:()=>true,alert(){},setTimeout:f=>f(),setInterval(){} ,Math,console});vm.runInContext(src,context);
+const run=code=>vm.runInContext(code,context);
+function check(code,label){assert(run(code),label)}
+run("state.mode='solo';state.players=[newPlayer(0)];state.started=true;screen='play';render()");check("difficulty(ROUTE[1],state.players[0])===7",'story difficulty');
+run("state.settings.difficulty='hard'");check("difficulty(ROUTE[1],state.players[0])===12",'heroic difficulty');
+run("rollValue(1)");check("state.players[0].misses===1 && state.players[0].pos===0 && state.locked",'failed roll');
+run("rollValue(20)");check("state.players[0].pos===0",'double roll locked');
+run("state.locked=false;rollValue(20);state.locked=false;rollValue(20);state.locked=false;state.players[0].morph=true;render()");check("stats(state.players[0])[1]===5",'morph');
+run("openPause()");assert(els.get('app').innerHTML.includes('Starforge'));check("state.paused&&screen==='pause'",'pause persists');
+run("rollValue(20)");check("state.players[0].pos===2",'pause prevents progression');
+run("state.forge.level=2;state.forge.last=Date.now()-5000;settleForge()");check("state.forge.sparks===10",'idle rate');
+run("openPause()");check("screen==='play'&&!state.paused",'resume');
+run("for(let i=0;i<4;i++){state.locked=false;rollValue(20)}");check("state.players[0].won&&state.players[0].pos===6",'boss strike');
+assert(els.get('app').innerHTML.includes('Your strike landed!'));
+run("state=fresh();state.mode='shared';state.players=Array.from({length:4},(_,i)=>newPlayer(i));state.started=true;screen='play';render();rollValue(20)");
+check("state.players[0].pos===1&&state.players[1].pos===0",'players independent');
+run("state.current=1;state.locked=false;state.last=null;render()");assert(els.get('app').innerHTML.includes('Player 2 / 4'));
+run("for(let p of state.players){p.won=true;p.pos=6};render()");assert(els.get('app').innerHTML.includes('The party wins!'));
+const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest'));for(let i of manifest.icons)assert(fs.existsSync(i.src));
+for(let p of ['index.html','art.css','winter-keep.webp','manifest.webmanifest','icon-192.png','icon-512.png','icon.svg'])assert(fs.existsSync(p)); 
+console.log('PASS: difficulties, failed roll, double-roll prevention, morph, pause, resume, idle forge, four independent heroes, co-op win, assets and manifest.');
