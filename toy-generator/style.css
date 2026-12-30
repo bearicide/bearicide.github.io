@@ -146,3 +146,9 @@ body.toy-page:after{
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.forge-button,.generate-button{transition:none}.forge-button:hover,.forge-button:focus-visible,.generate-button:hover,.generate-button:focus-visible{transform:none}
 }
+
+.control,.control select,.play-modes,.result-panel,.control-panel,.saved-card{min-width:0}
+.result-panel,.saved-card,.toy-note{overflow-wrap:anywhere}
+@media(max-width:980px){.generator-shell,.toy-hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.result-panel{padding:14px}.visual-palette{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

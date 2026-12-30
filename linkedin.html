@@ -48,7 +48,7 @@
     <div class="dateline">
       <span>LinkedIn Dispatch</span>
       <span>Corporate Communications Desk</span>
-      <span id="liveStamp">Market time loading</span>
+      <span id="liveStamp">Project portfolio</span>
     </div>
 
     <section class="lead" aria-label="LinkedIn dispatch feature">
@@ -73,7 +73,7 @@
           </article>
         </div>
 
-        <section class="ad-strip" aria-label="Featured advertisement">
+        <section class="ad-strip" aria-label="Creative services">
           <article class="ad">
             <div class="ad-kicker">Sponsored Placement</div>
             <strong>Need the website, the post, the graphic, and the launch path?</strong>
@@ -124,7 +124,7 @@
         </section>
 
         <section class="corner-ad" aria-label="Advertorial for Bearicide Productions">
-          <span class="ad-label">Advertisement</span>
+          <span class="ad-label">Website Design &amp; Branding</span>
           <div class="ad-body">
             <h3>Every business has a story.</h3>
             <p class="subhead">The ones people remember usually tell it well.</p>
@@ -161,22 +161,6 @@
   </main>
 </div>
 <script src="/assets/mattbear-sitewide.js" defer data-mb-page="MATTBEAR | LinkedIn Dispatch" data-mb-section="public professional updates"></script>
-<script>
-(function(){
-  var stamp=document.getElementById('liveStamp');
-  var ticker=document.getElementById('tickerText');
-  function update(){
-    var now=new Date();
-    var time=now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-    if(stamp) stamp.textContent='Live '+time;
-    if(ticker){
-      var pulse=(now.getSeconds()%2===0)?'ONLINE':'LIVE';
-      ticker.setAttribute('data-state',pulse);
-    }
-  }
-  update();
-  setInterval(update,1000);
-})();
-</script>
+
 </body>
 </html>

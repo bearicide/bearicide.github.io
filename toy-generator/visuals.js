@@ -303,7 +303,18 @@
   function saveSvg() {
     const name = toyName.textContent.trim() || 'MATTBEAR Toy';
     const clone = svg.cloneNode(true);
-    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    // Preserve line work and labels when opened outside the site.
+    const style = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    style.textContent = `
+      svg { background: #f7f0df }
+      text { font-family: system-ui, sans-serif; fill: #20172b; font-weight: 900 }
+      .sketch-label { font-size: 17px; letter-spacing: .055em }
+      .sketch-small { font-size: 13px; letter-spacing: .08em }
+      .sketch-line { stroke: #20172b; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round }
+      .sketch-dash { stroke-dasharray: 7 7 }
+      .sketch-shadow { fill: #20172b; opacity: .14 }
+    `;
+    clone.prepend(style);
     clone.setAttribute('width', '1440');
     clone.setAttribute('height', '840');
     const source = new XMLSerializer().serializeToString(clone);

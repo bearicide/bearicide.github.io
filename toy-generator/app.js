@@ -368,7 +368,7 @@
     document.title = `${concept.name} | MATTBEAR Toy Forge`;
 
     if (scroll && window.matchMedia('(max-width: 980px)').matches) {
-      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      resultPanel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     }
   }
 
@@ -417,7 +417,7 @@
   function loadSaved() {
     try {
       const value = JSON.parse(localStorage.getItem(storageKey) || '[]');
-      return Array.isArray(value) ? value : [];
+      return Array.isArray(value) ? value.filter(item => item && typeof item.name === 'string' && typeof item.typeLabel === 'string' && typeof item.vibeLabel === 'string' && typeof item.complexityLabel === 'string').slice(0, 12) : [];
     } catch (_) {
       return [];
     }
@@ -506,7 +506,7 @@
 
   document.addEventListener('keydown', event => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
-    if (event.key.toLowerCase() === 'g' && !typing) {
+    if (event.key.toLowerCase() === 'g' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
       renderConcept(buildConcept());
     }
